@@ -1,0 +1,2679 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#07090F">
+<title>TL494 Lab v1.2.0 — Interactive Circuits, Charts &amp; Datasheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07090F;
+    --bg-elev: #0E1320;
+    --card: rgba(16, 22, 36, 0.9);
+    --card-solid: #111827;
+    --border: rgba(148, 163, 184, 0.16);
+    --border-bright: rgba(0, 229, 255, 0.42);
+    --text: #F1F5F9;
+    --text-muted: #94A3B8;
+    --text-dim: #64748B;
+    --cyan: #00E5FF;
+    --cyan-soft: rgba(0, 229, 255, 0.14);
+    --amber: #FFB300;
+    --amber-soft: rgba(255, 179, 0, 0.14);
+    --emerald: #00E676;
+    --emerald-soft: rgba(0, 230, 118, 0.14);
+    --violet: #B388FF;
+    --violet-soft: rgba(179, 136, 255, 0.14);
+    --coral: #FF5252;
+    --coral-soft: rgba(255, 82, 82, 0.14);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --font-en: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-fa: 'Vazirmatn', 'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-top: env(safe-area-inset-top, 0px);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-en);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html[dir="rtl"] body {
+    font-family: var(--font-fa);
+    line-height: 1.7;
+    letter-spacing: 0 !important;
+  }
+
+  html[dir="rtl"] * {
+    letter-spacing: 0 !important;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(600px circle at 15% 10%, rgba(0, 229, 255, 0.08), transparent 60%),
+      radial-gradient(500px circle at 85% 20%, rgba(179, 136, 255, 0.07), transparent 60%),
+      radial-gradient(600px circle at 50% 90%, rgba(0, 230, 118, 0.05), transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .app-shell {
+    position: relative;
+    z-index: 1;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding-top: calc(66px + var(--safe-top));
+    padding-bottom: calc(90px + var(--safe-bottom));
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  /* Top App Bar */
+  .topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 40;
+    padding-top: var(--safe-top);
+    background: rgba(7, 9, 15, 0.9);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    height: 58px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(0,229,255,0.22), rgba(179,136,255,0.22));
+    border: 1px solid var(--border-bright);
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .brand-text { display: flex; flex-direction: column; min-width: 0; }
+  .brand-title {
+    font-size: 1rem; font-weight: 700;
+    display: flex; align-items: center; gap: 6px; white-space: nowrap;
+  }
+  .ver-badge {
+    font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600;
+    color: var(--cyan); background: var(--cyan-soft);
+    border: 1px solid rgba(0,229,255,0.3); padding: 1px 7px; border-radius: 999px;
+    direction: ltr; unicode-bidi: embed;
+  }
+  .brand-sub { font-size: 0.72rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .lang-switch {
+    display: inline-flex; background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; flex-shrink: 0;
+  }
+  .lang-btn {
+    border: none; background: transparent; color: var(--text-muted);
+    font-size: 0.78rem; font-weight: 600; padding: 5px 12px; border-radius: 999px;
+    cursor: pointer; transition: all 0.2s ease;
+  }
+  .lang-btn.active { background: var(--cyan); color: #041019; box-shadow: 0 0 12px rgba(0, 229, 255, 0.35); }
+
+  /* Bottom Navigation Bar */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+    background: rgba(10, 14, 24, 0.95);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border); padding-bottom: var(--safe-bottom);
+  }
+  .bottom-nav-inner {
+    max-width: 720px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    padding: 6px 6px 8px; gap: 4px;
+  }
+  .nav-item {
+    border: none; background: transparent; color: var(--text-muted);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 3px; padding: 6px 2px; border-radius: 12px; cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .nav-item svg { width: 20px; height: 20px; stroke-width: 1.9; }
+  .nav-item span { font-size: 0.7rem; font-weight: 600; white-space: nowrap; }
+  .nav-item.active { color: var(--cyan); background: rgba(0, 229, 255, 0.12); }
+
+  /* Sections / Views */
+  .tab-view { display: none; animation: fadeIn 0.2s ease; }
+  .tab-view.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Cards & Grids */
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
+    backdrop-filter: blur(12px);
+  }
+  .card-header {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 12px; flex-wrap: wrap;
+  }
+  .card-title { font-size: 0.98rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 780px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+
+  .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (min-width: 680px) { .grid-4 { grid-template-columns: repeat(4, 1fr); } }
+
+  /* Telemetry KPI tiles */
+  .kpi {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .kpi-label { font-size: 0.74rem; color: var(--text-muted); margin-bottom: 3px; }
+  .kpi-val {
+    font-family: var(--font-mono); font-size: 1.05rem; font-weight: 700;
+    direction: ltr; unicode-bidi: embed; display: inline-block;
+  }
+  .kpi-sub { font-size: 0.71rem; color: var(--text-dim); margin-top: 2px; direction: ltr; unicode-bidi: embed; }
+
+  /* Schematic Canvas Container */
+  .schematic-wrap {
+    width: 100%;
+    background: #050811;
+    border: 1px solid rgba(0, 229, 255, 0.25);
+    border-radius: 14px;
+    padding: 10px;
+    overflow-x: auto;
+    margin-bottom: 12px;
+    direction: ltr;
+  }
+
+  .schematic-svg { width: 100%; min-width: 680px; height: auto; display: block; }
+  .ref-img-wrap { display: none; background: #FFFFFF; border-radius: 12px; padding: 10px; text-align: center; }
+  .ref-img-wrap.active { display: block; }
+  .ref-img-wrap img { max-width: 100%; height: auto; border-radius: 6px; display: block; margin: 0 auto; }
+  .ref-img-caption { margin-top: 8px; font-size: 0.76rem; color: #334155; font-family: var(--font-en); }
+  .ref-img-caption a { color: #0284C7; font-weight: 600; text-decoration: none; }
+  .ref-img-caption a:hover { text-decoration: underline; }
+  .comp-node { cursor: pointer; }
+  .comp-node .hit { fill: transparent; stroke: transparent; transition: all 0.15s; }
+  .comp-node:hover .hit { fill: rgba(0, 229, 255, 0.08); stroke: rgba(0, 229, 255, 0.55); stroke-dasharray: 4 2; }
+  .comp-node.selected .hit { fill: rgba(0, 229, 255, 0.15); stroke: #00E5FF; stroke-width: 1.5; }
+
+  /* Individual Interactive Charts */
+  .chart-wrap {
+    position: relative; width: 100%; height: 270px;
+    background: #050811; border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden; direction: ltr;
+  }
+  @media (min-width: 720px) { .chart-wrap { height: 300px; } }
+  .chart-wrap canvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
+
+  .chart-probe-bar {
+    margin-top: 12px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+
+  .probe-header {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 8px; flex-wrap: wrap; margin-bottom: 8px; font-size: 0.8rem;
+  }
+
+  .probe-readout {
+    font-family: var(--font-mono); font-size: 0.78rem; color: var(--cyan);
+    direction: ltr; unicode-bidi: embed; font-weight: 600;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 6px; border-radius: 999px;
+    background: rgba(148, 163, 184, 0.24); outline: none;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--cyan); border: 2px solid #041019;
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.55); cursor: pointer;
+  }
+  input[type="range"].amber::-webkit-slider-thumb { background: var(--amber); box-shadow: 0 0 10px rgba(255,179,0,0.55); }
+  input[type="range"].emerald::-webkit-slider-thumb { background: var(--emerald); box-shadow: 0 0 10px rgba(0,230,118,0.55); }
+  input[type="range"].violet::-webkit-slider-thumb { background: var(--violet); box-shadow: 0 0 10px rgba(179,136,255,0.55); }
+  input[type="range"].coral::-webkit-slider-thumb { background: var(--coral); box-shadow: 0 0 10px rgba(255,82,82,0.55); }
+
+  .scope-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; font-size: 0.76rem; color: var(--text-muted); }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+
+  /* Inputs & Controls */
+  input[type="number"], input[type="text"], select {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    padding: 8px 10px;
+    font-size: 0.86rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  input[type="number"] { font-family: var(--font-mono); direction: ltr; }
+  select option { background: #0E1320; color: #F1F5F9; }
+  input:focus, select:focus { border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(0,229,255,0.15); }
+
+  .field.hl input, .field.hl select {
+    border-color: var(--cyan);
+    background: rgba(0, 229, 255, 0.1);
+    box-shadow: 0 0 0 2px rgba(0,229,255,0.22);
+  }
+
+  .btn-group { display: flex; flex-wrap: wrap; gap: 7px; }
+  .btn {
+    border: 1px solid var(--border); background: rgba(255, 255, 255, 0.05);
+    color: var(--text); padding: 7px 13px; border-radius: 10px;
+    font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    transition: all 0.18s ease; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover { background: rgba(255, 255, 255, 0.1); }
+  .btn.amber { background: var(--amber-soft); color: var(--amber); border-color: rgba(255, 179, 0, 0.4); }
+  .btn.active { background: var(--cyan-soft); color: var(--cyan); border-color: var(--border-bright); }
+
+  .pill-tabs {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px;
+    scrollbar-width: none;
+  }
+  .pill-tabs::-webkit-scrollbar { display: none; }
+  .pill {
+    border: 1px solid var(--border); background: rgba(255, 255, 255, 0.04);
+    color: var(--text-muted); padding: 7px 13px; border-radius: 999px;
+    font-size: 0.78rem; font-weight: 600; cursor: pointer;
+    white-space: nowrap; transition: all 0.18s;
+  }
+  .pill.active { background: var(--cyan-soft); color: var(--cyan); border-color: var(--border-bright); }
+
+  /* Alerts / Badges */
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 9px; border-radius: 999px; font-size: 0.73rem; font-weight: 600;
+  }
+  .badge.ok { background: var(--emerald-soft); color: var(--emerald); border: 1px solid rgba(0,230,118,0.3); }
+  .badge.warn { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(255,179,0,0.35); }
+  .badge.err { background: var(--coral-soft); color: var(--coral); border: 1px solid rgba(255,82,82,0.35); }
+  .badge.info { background: var(--cyan-soft); color: var(--cyan); border: 1px solid rgba(0,229,255,0.35); }
+
+  .formula-box {
+    background: rgba(0, 229, 255, 0.06);
+    border: 1px dashed rgba(0, 229, 255, 0.28);
+    border-radius: 10px; padding: 9px 12px;
+    font-family: var(--font-mono); font-size: 0.77rem; color: var(--cyan);
+    direction: ltr; unicode-bidi: embed; margin-bottom: 12px; overflow-x: auto;
+  }
+
+  .alert-box {
+    margin-top: 10px; padding: 9px 12px; border-radius: 10px;
+    font-size: 0.8rem; line-height: 1.6;
+  }
+  .alert-box.warn { background: var(--amber-soft); border: 1px solid rgba(255,179,0,0.35); color: #FFE082; }
+  .alert-box.err { background: var(--coral-soft); border: 1px solid rgba(255,82,82,0.4); color: #FFCDD2; }
+  .alert-box.ok { background: var(--emerald-soft); border: 1px solid rgba(0,230,118,0.3); color: #B9F6CA; }
+
+  /* Pinout SVG */
+  .pinout-layout { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+  @media (min-width: 780px) { .pinout-layout { grid-template-columns: 1.05fr 1fr; } }
+  .ic-svg-wrap {
+    background: #050811; border: 1px solid var(--border);
+    border-radius: 14px; padding: 12px; display: flex; justify-content: center; direction: ltr;
+  }
+  .pin-btn-g { cursor: pointer; transition: opacity 0.18s; }
+  .pin-btn-g:hover rect.pin-leg { fill: #00E5FF; }
+  .pin-btn-g.dimmed { opacity: 0.25; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.81rem; }
+  th, td { padding: 9px 11px; border-bottom: 1px solid rgba(148,163,184,0.1); text-align: start; }
+  th {
+    background: rgba(255,255,255,0.04); color: var(--cyan);
+    font-weight: 700; font-size: 0.75rem; white-space: nowrap;
+  }
+  td.mono { font-family: var(--font-mono); direction: ltr; unicode-bidi: embed; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+
+  /* Accordion Guide */
+  .acc-item {
+    border: 1px solid var(--border); border-radius: 12px; margin-bottom: 9px;
+    overflow: hidden; background: rgba(255,255,255,0.02);
+  }
+  .acc-btn {
+    width: 100%; border: none; background: transparent; color: var(--text);
+    padding: 12px 14px; font-size: 0.88rem; font-weight: 700;
+    display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer; text-align: start;
+  }
+  .acc-body { display: none; padding: 0 14px 13px; font-size: 0.84rem; color: var(--text-muted); line-height: 1.7; }
+  .acc-item.open .acc-body { display: block; }
+  .acc-item.open .acc-arrow { transform: rotate(180deg); }
+  .acc-arrow { transition: transform 0.2s; color: var(--cyan); }
+
+  .input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  @media (max-width: 460px) { .input-grid { grid-template-columns: 1fr; } }
+
+  .input-grid-3 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (min-width: 720px) { .input-grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
+  .field label { display: block; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 4px; }
+
+  .source-footer {
+    margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
+    font-size: 0.76rem; color: var(--text-dim);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+  }
+  .source-footer a { color: var(--cyan); text-decoration: none; }
+  .source-footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<!-- Top App Bar -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00E5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+          <path d="M9 1v5M15 1v5M9 18v5M15 18v5M1 9h5M1 15h5M18 9h5M18 15h5"></path>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title">
+          <span data-i18n="appTitle">TL494 Lab</span>
+          <span class="ver-badge">v1.2.0</span>
+        </div>
+        <div class="brand-sub" data-i18n="appSub">Interactive Circuits, Charts &amp; Datasheet</div>
+      </div>
+    </div>
+
+    <div class="lang-switch" role="group" aria-label="Language switcher">
+      <button type="button" class="lang-btn active" id="btn-lang-en" data-lang="en">EN</button>
+      <button type="button" class="lang-btn" id="btn-lang-fa" data-lang="fa">فا</button>
+    </div>
+  </div>
+</header>
+
+<main class="app-shell">
+
+  <!-- ==================== TAB 1: INTERACTIVE PRE-BUILT CIRCUITS ==================== -->
+  <section id="view-circuits" class="tab-view active">
+    <div class="pill-tabs" id="circuit-presets">
+      <button type="button" class="pill active" data-preset="ti_buck" data-i18n="prTiBuck">1. TI 5V/10A Buck</button>
+      <button type="button" class="pill" data-preset="inverter" data-i18n="prInverter">2. 12V→310V Push-Pull Inverter</button>
+      <button type="button" class="pill" data-preset="halfbridge" data-i18n="prHalfBridge">3. ATX Half-Bridge 12V/15A</button>
+      <button type="button" class="pill" data-preset="lab_psu" data-i18n="prLabPsu">4. Lab Adjustable Buck PSU</button>
+      <button type="button" class="pill" data-preset="pwm_dimmer" data-i18n="prPwmDim">5. DC Motor / LED PWM Driver</button>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">
+            <span class="dot" style="background:var(--cyan)"></span>
+            <span id="cir-title">TI Datasheet 5V / 10A Buck Converter</span>
+          </div>
+          <div id="cir-desc" style="font-size:0.79rem;color:var(--text-muted);margin-top:3px;"></div>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn active" id="btn-sch-cad" data-i18n="btnSchCad">Interactive CAD Schematic</button>
+          <button type="button" class="btn" id="btn-sch-ref" data-i18n="btnSchRef">Reference Schematic Image</button>
+          <button type="button" class="btn amber" id="btn-cir-reset" data-i18n="btnReset">Reset Defaults</button>
+        </div>
+      </div>
+
+      <!-- Interactive Real CAD Schematic SVG -->
+      <div class="schematic-wrap" id="schCadWrap">
+        <svg id="circuitSvg" class="schematic-svg" viewBox="0 0 880 390" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+
+      <!-- Real Web / Datasheet Reference Schematic Image -->
+      <div class="ref-img-wrap" id="schRefWrap">
+        <img id="refSchImg" src="" alt="TL494 Reference Schematic" loading="lazy">
+        <div class="ref-img-caption" id="refSchCap"></div>
+      </div>
+      <div style="font-size:0.75rem;color:var(--text-dim);margin-bottom:12px;" data-i18n="cirClickHint">
+        Tip: Tap any component box on the schematic to highlight and edit its value below. All calculations update immediately.
+      </div>
+
+      <!-- Calculated Circuit Outputs -->
+      <div class="grid-4" style="margin-bottom:12px;">
+        <div class="kpi">
+          <div class="kpi-label" data-i18n="ckFout">Switching Freq f_out</div>
+          <div class="kpi-val" id="ck-fout" style="color:var(--cyan)">20.0 kHz</div>
+          <div class="kpi-sub" id="ck-fosc">f_osc = 20.0 kHz | T = 50 µs</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label" data-i18n="ckVout">Regulated V_out</div>
+          <div class="kpi-val" id="ck-vout" style="color:var(--emerald)">5.00 V</div>
+          <div class="kpi-sub" id="ck-pout">P_out = 50.0 W</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label" data-i18n="ckDuty">Operating Duty &amp; Dead-Time</div>
+          <div class="kpi-val" id="ck-duty" style="color:var(--amber)">15.6%</div>
+          <div class="kpi-sub" id="ck-dt">t_on = 7.8 µs | DT = 3.7%</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label" data-i18n="ckIlim">Current Limit &amp; Ripple</div>
+          <div class="kpi-val" id="ck-ilim" style="color:var(--violet)">10.0 A</div>
+          <div class="kpi-sub" id="ck-extra-sub">ΔI_L = 2.11 A | P_sh = 5.0W</div>
+        </div>
+      </div>
+
+      <div id="cir-alert" class="alert-box ok" style="margin-top:0;"></div>
+    </div>
+
+    <!-- Editable Component Values Panel -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><span class="dot" style="background:var(--emerald)"></span><span data-i18n="cirEditTitle">Edit Pre-Built Component Values</span></div>
+        <span class="badge info" id="cir-mode-badge">Single-Ended (Pin 13 = GND)</span>
+      </div>
+
+      <div class="input-grid-3">
+        <div class="field" id="fld-vin">
+          <label for="p-vin" data-i18n="pVin">Input Supply V_in (V)</label>
+          <input type="number" id="p-vin" step="0.5" min="5">
+        </div>
+        <div class="field" id="fld-rt">
+          <label for="p-rt" data-i18n="pRt">Timing Resistor R_T (kΩ)</label>
+          <input type="number" id="p-rt" step="0.5" min="0.5">
+        </div>
+        <div class="field" id="fld-ct">
+          <label for="p-ct" data-i18n="pCt">Timing Capacitor C_T (nF)</label>
+          <input type="number" id="p-ct" step="0.1" min="0.1">
+        </div>
+        <div class="field" id="fld-vdtc">
+          <label for="p-vdtc" data-i18n="pVdtc">DTC Voltage V_DTC (V) [0–3.3]</label>
+          <input type="number" id="p-vdtc" step="0.05" min="0" max="3.3">
+        </div>
+        <div class="field" id="fld-rtop">
+          <label for="p-rtop" data-i18n="pRtop">Feedback R_top (kΩ)</label>
+          <input type="number" id="p-rtop" step="0.5" min="0">
+        </div>
+        <div class="field" id="fld-rbot">
+          <label for="p-rbot" data-i18n="pRbot">Feedback R_bot (kΩ)</label>
+          <input type="number" id="p-rbot" step="0.5" min="0.1">
+        </div>
+        <div class="field" id="fld-vref">
+          <label for="p-vref" data-i18n="pVref">EA1 Ref Voltage V_set (V)</label>
+          <input type="number" id="p-vref" step="0.1" min="0.2" max="5">
+        </div>
+        <div class="field" id="fld-rshunt">
+          <label for="p-rshunt" data-i18n="pRshunt">Current Shunt R_shunt (Ω)</label>
+          <input type="number" id="p-rshunt" step="0.005" min="0.001">
+        </div>
+        <div class="field" id="fld-vsense">
+          <label for="p-vsense" data-i18n="pVsense">EA2 Current Ref V_ilim (V)</label>
+          <input type="number" id="p-vsense" step="0.05" min="0.05" max="5">
+        </div>
+        <div class="field" id="fld-lval">
+          <label for="p-lval" id="lbl-p-lval">Inductor L (µH)</label>
+          <input type="number" id="p-lval" step="5" min="1">
+        </div>
+        <div class="field" id="fld-iload">
+          <label for="p-iload" data-i18n="pIload">Load Current I_load (A)</label>
+          <input type="number" id="p-iload" step="0.5" min="0.1">
+        </div>
+        <div class="field" id="fld-mode">
+          <label for="p-mode" data-i18n="pMode">Pin 13 Output Mode</label>
+          <select id="p-mode">
+            <option value="single">Single-Ended (GND)</option>
+            <option value="pushpull">Push-Pull (VREF)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: CALCULATORS ==================== -->
+  <section id="view-calc" class="tab-view">
+    <div class="pill-tabs" id="calc-tabs">
+      <button type="button" class="pill active" data-calc="osc" data-i18n="calcTabOsc">Oscillator RT / CT</button>
+      <button type="button" class="pill" data-calc="dtc" data-i18n="calcTabDtc">Dead-Time &amp; Soft-Start</button>
+      <button type="button" class="pill" data-calc="ea" data-i18n="calcTabEa">Error Amp &amp; Shunt</button>
+      <button type="button" class="pill" data-calc="therm" data-i18n="calcTabTherm">Thermal &amp; Power</button>
+    </div>
+
+    <!-- Calc 1: Oscillator -->
+    <div class="card calc-panel" id="calc-osc">
+      <div class="card-header">
+        <div class="card-title"><span class="dot" style="background:var(--cyan)"></span><span data-i18n="oscCalcTitle">Oscillator Frequency &amp; RT/CT Calculator</span></div>
+        <div class="btn-group">
+          <button type="button" class="btn active" id="osc-dir-fwd" data-i18n="oscFwd">RT, CT → Frequency</button>
+          <button type="button" class="btn" id="osc-dir-rev" data-i18n="oscRev">Target Freq → RT</button>
+        </div>
+      </div>
+
+      <div class="formula-box">TI SLVS074J: f_osc = 1 / (R_T × C_T)  |  Push-Pull: f_out = f_osc / 2  |  Single-Ended: f_out = f_osc  |  I_charge = 3V / R_T</div>
+
+      <div class="input-grid">
+        <div class="field" id="grp-osc-rt">
+          <label for="c-rt" data-i18n="inRT">Timing Resistor R_T (kΩ) [1.8 – 500]</label>
+          <input type="number" id="c-rt" value="12" min="0.1" step="0.1">
+        </div>
+        <div class="field" id="grp-osc-fout" style="display:none;">
+          <label for="c-target-f" data-i18n="inTargetF">Target Output Frequency f_out (kHz)</label>
+          <input type="number" id="c-target-f" value="25" min="0.5" step="0.5">
+        </div>
+        <div class="field">
+          <label for="c-ct" data-i18n="inCT">Timing Capacitor C_T (nF) [0.47 – 10000]</label>
+          <input type="number" id="c-ct" value="10" min="0.1" step="0.1">
+        </div>
+        <div class="field">
+          <label for="c-mode" data-i18n="inMode">Output Mode (Pin 13)</label>
+          <select id="c-mode">
+            <option value="pushpull" data-i18n="optPP">Push-Pull (Pin 13 = VREF → f_out = f_osc / 2)</option>
+            <option value="single" data-i18n="optSE">Single-Ended (Pin 13 = GND → f_out = f_osc)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="c-formula" data-i18n="inFormula">Formula Constant</label>
+          <select id="c-formula">
+            <option value="1.0">TI Datasheet (1.0 / RT·CT)</option>
+            <option value="1.1">Practical / onsemi (1.1 / RT·CT)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="kpi">
+          <div class="kpi-label" data-i18n="resFosc">Oscillator f_osc</div>
+          <div class="kpi-val" id="res-osc-fosc" style="color:var(--cyan)">8.33 kHz</div>
+          <div class="kpi-sub" id="res-osc-tosc">T_osc = 120.0 µs</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label" data-i18n="resFout">Output f_out</div>
+          <div class="kpi-val" id="res-osc-fout" style="color:var(--emerald)">4.17 kHz</div>
+          <div class="kpi-sub" id="res-osc-tout">T_out = 240.0 µs</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label" data-i18n="resRT">Calculated / E24 R_T</div>
+          <div class="kpi-val" id="res-osc-rt" style="color:var(--amber)">12.0 kΩ</div>
+          <div class="kpi-sub" id="res-osc-e24">Nearest E24: 12 kΩ</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label" data-i18n="resIchg">Charge Current I_CHG</div>
+          <div class="kpi-val" id="res-osc-ichg" style="color:var(--violet)">250.0 µA</div>
+          <div class="kpi-sub" data-i18n="resRamp">Sawtooth: 0 → 3.0 V</div>
+        </div>
+      </div>
+
+      <div id="osc-alert" class="alert-box ok"></div>
+    </div>
+
+    <!-- Calc 2: Dead-Time & Soft-Start -->
+    <div class="card calc-panel" id="calc-dtc" style="display:none;">
+      <div class="card-header">
+        <div class="card-title"><span class="dot" style="background:var(--amber)"></span><span data-i18n="dtcCalcTitle">Dead-Time Control (DTC) &amp; Soft-Start Calculator</span></div>
+      </div>
+      <div class="formula-box">V_DTC = V_REF × (R2 / (R1 + R2))  |  DeadTime% ≈ 3.3% + (V_DTC / 3.3V) × 96.7%  |  t_SS ≈ 1.5 × (R1 || R2) × C_SS</div>
+
+      <div class="input-grid">
+        <div class="field">
+          <label for="d-target-dt" data-i18n="inTargetDT">Target Min Dead-Time (% of Osc Cycle) [3.3 – 95%]</label>
+          <input type="number" id="d-target-dt" value="15" min="3.3" max="95" step="0.5">
+        </div>
+        <div class="field">
+          <label for="d-fosc" data-i18n="inDtcFosc">Oscillator Frequency f_osc (kHz)</label>
+          <input type="number" id="d-fosc" value="50" min="1" max="300" step="1">
+        </div>
+        <div class="field">
+          <label for="d-r2" data-i18n="inR2">Lower Resistor R2 to GND (kΩ)</label>
+          <input type="number" id="d-r2" value="10" min="1" max="200" step="1">
+        </div>
+        <div class="field">
+          <label for="d-tss" data-i18n="inTss">Desired Soft-Start Time t_SS (ms)</label>
+          <input type="number" id="d-tss" value="50" min="1" max="2000" step="5">
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="kpi">
+          <div class="kpi-label" data-i18n="resVdtc">Required V_DTC (Pin 4)</div>
+          <div class="kpi-val" id="res-d-vdtc" style="color:var(--amber)">0.40 V</div>
+          <div class="kpi-sub" id="res-d-maxduty">Max PP Duty: 42.5%</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label" data-i18n="resR1">Upper Resistor R1 (from 5V REF)</div>
+          <div class="kpi-val" id="res-d-r1" style="color:var(--cyan)">115.0 kΩ</div>
+          <div class="kpi-sub" id="res-d-r1e24">Nearest E24: 120 kΩ</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label" data-i18n="resDtUs">Dead-Time Duration</div>
+          <div class="kpi-val" id="res-d-us" style="color:var(--emerald)">3.00 µs</div>
+          <div class="kpi-sub" id="res-d-iref">Divider I_REF = 40 µA</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label" data-i18n="resCss">Soft-Start Cap C_SS</div>
+          <div class="kpi-val" id="res-d-css" style="color:var(--violet)">3.6 µF</div>
+          <div class="kpi-sub" data-i18n="resCssHint">Connect Pin 14 (REF) → Pin 4</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Calc 3: Error Amp Voltage & Current Limit -->
+    <div class="card calc-panel" id="calc-ea" style="display:none;">
+      <div class="card-header">
+        <div class="card-title"><span class="dot" style="background:var(--violet)"></span><span data-i18n="eaCalcTitle">Error Amp 1 (Voltage Feedback) &amp; Error Amp 2 (Current Limit)</span></div>
+      </div>
+      <div class="formula-box">EA1: V_out = V_set × (1 + R_top / R_bot)  |  EA2: V_shunt = I_max × R_shunt  |  P_shunt = I_max² × R_shunt</div>
+
+      <div class="grid-2">
+        <div style="border:1px solid var(--border);border-radius:12px;padding:12px;">
+          <div style="font-weight:700;font-size:0.86rem;margin-bottom:10px;color:var(--cyan);" data-i18n="ea1Sub">EA1: Voltage Feedback Divider</div>
+          <div class="input-grid">
+            <div class="field">
+              <label for="ea-vout" data-i18n="inVout">Target Output Voltage V_out (V)</label>
+              <input type="number" id="ea-vout" value="12" min="0.5" step="0.1">
+            </div>
+            <div class="field">
+              <label for="ea-vref" data-i18n="inVset">Reference Voltage (V) [≤ 5V]</label>
+              <input type="number" id="ea-vref" value="2.5" min="0.2" max="5" step="0.1">
+            </div>
+            <div class="field">
+              <label for="ea-rbot" data-i18n="inRbot">Lower Resistor R_bot (kΩ)</label>
+              <input type="number" id="ea-rbot" value="10" min="0.5" step="0.5">
+            </div>
+            <div class="field">
+              <label data-i18n="resRtop">Calculated R_top</label>
+              <div class="kpi" style="padding:7px 10px;">
+                <div class="kpi-val" id="res-ea-rtop" style="font-size:0.98rem;color:var(--cyan)">38.0 kΩ</div>
+                <div class="kpi-sub" id="res-ea-rtope24">E24: 39 kΩ | I = 0.25 mA</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="border:1px solid var(--border);border-radius:12px;padding:12px;">
+          <div style="font-weight:700;font-size:0.86rem;margin-bottom:10px;color:var(--emerald);" data-i18n="ea2Sub">EA2: Current Limit Shunt</div>
+          <div class="input-grid">
+            <div class="field">
+              <label for="ea-imax" data-i18n="inImax">Max Current Limit I_max (A)</label>
+              <input type="number" id="ea-imax" value="10" min="0.1" step="0.5">
+            </div>
+            <div class="field">
+              <label for="ea-rshunt" data-i18n="inRshunt">Shunt Resistor R_shunt (Ω)</label>
+              <input type="number" id="ea-rshunt" value="0.05" min="0.001" step="0.005">
+            </div>
+            <div class="field">
+              <label data-i18n="resVsense">Sense Voltage V_sense</label>
+              <div class="kpi" style="padding:7px 10px;">
+                <div class="kpi-val" id="res-ea-vsense" style="font-size:0.98rem;color:var(--emerald)">0.500 V</div>
+                <div class="kpi-sub" id="res-ea-pshunt">P_shunt = 5.00 W</div>
+              </div>
+            </div>
+            <div class="field">
+              <label data-i18n="resRefDiv">5V REF Divider (R_low = 1kΩ)</label>
+              <div class="kpi" style="padding:7px 10px;">
+                <div class="kpi-val" id="res-ea-rref" style="font-size:0.98rem;color:var(--amber)">9.00 kΩ</div>
+                <div class="kpi-sub" id="res-ea-rrefe24">E24 R_high: 9.1 kΩ</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Calc 4: Thermal & Power -->
+    <div class="card calc-panel" id="calc-therm" style="display:none;">
+      <div class="card-header">
+        <div class="card-title"><span class="dot" style="background:var(--coral)"></span><span data-i18n="thermCalcTitle">Package Power Dissipation &amp; Junction Temperature</span></div>
+      </div>
+      <div class="formula-box">P_max(T_A) = (T_J(max) − T_A) / R_θJA  |  T_J = T_A + P_total × R_θJA  |  T_J(max) = 150°C (TI SLVS074J)</div>
+
+      <div class="input-grid">
+        <div class="field">
+          <label for="t-pkg" data-i18n="inPkg">IC Package (TI R_θJA)</label>
+          <select id="t-pkg">
+            <option value="73.8">N — PDIP-16 (73.8 °C/W)</option>
+            <option value="88.0" selected>D — SOIC-16 (88.0 °C/W)</option>
+            <option value="95.3">NS — SOP-16 (95.3 °C/W)</option>
+            <option value="114.0">PW — TSSOP-16 (114.0 °C/W)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="t-cfg" data-i18n="inOutCfg">Output Stage Configuration</label>
+          <select id="t-cfg">
+            <option value="ce" data-i18n="optCE">Common-Emitter (V_CE(sat) ≈ 0.5V typ / 1.3V max)</option>
+            <option value="ef" data-i18n="optEF">Emitter-Follower (V_CE(sat) ≈ 1.65V typ / 2.5V max)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="t-vcc" data-i18n="inVcc">Supply Voltage V_CC (V) [7 – 40V]</label>
+          <input type="number" id="t-vcc" value="15" min="7" max="41" step="0.5">
+        </div>
+        <div class="field">
+          <label for="t-iload" data-i18n="inIload">Avg Output Current / Ch (mA) [0 – 200]</label>
+          <input type="number" id="t-iload" value="80" min="0" max="250" step="5">
+        </div>
+        <div class="field">
+          <label for="t-ta" data-i18n="inTa">Ambient Temperature T_A (°C)</label>
+          <input type="number" id="t-ta" value="40" min="-40" max="125" step="5">
+        </div>
+        <div class="field">
+          <label for="t-duty" data-i18n="inTDuty">Combined Duty Cycle (%)</label>
+          <input type="number" id="t-duty" value="80" min="0" max="96" step="2">
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="kpi">
+          <div class="kpi-label" data-i18n="resPtot">Est. Power P_total</div>
+          <div class="kpi-val" id="res-t-ptot" style="color:var(--cyan)">0.22 W</div>
+          <div class="kpi-sub" id="res-t-pmax">Max @ T_A: 1.25 W</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label" data-i18n="resTj">Est. Junction Temp T_J</div>
+          <div class="kpi-val" id="res-t-tj" style="color:var(--emerald)">59.4 °C</div>
+          <div class="kpi-sub">Limit: 150 °C</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label" data-i18n="resMargin">Thermal Margin</div>
+          <div class="kpi-val" id="res-t-margin" style="color:var(--amber)">90.6 °C</div>
+          <div class="kpi-sub" id="res-t-util">Load: 17.6% of Max</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label" data-i18n="resStatus">Thermal Status</div>
+          <div id="res-t-badge" style="margin-top:4px;"><span class="badge ok">Safe</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: INDIVIDUAL INTERACTIVE CHARTS ==================== -->
+  <section id="view-charts" class="tab-view">
+    <!-- Individual Chart 1: Oscillator Freq vs RT & CT -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><span class="dot" style="background:var(--cyan)"></span><span data-i18n="ch1Title">1. Oscillator Frequency vs. R_T &amp; C_T (Log-Log)</span></div>
+        <select id="ch1-ct" style="width:auto;padding:5px 9px;font-size:0.78rem;" aria-label="Selected CT Curve">
+          <option value="1">CT = 1 nF</option>
+          <option value="2.2">CT = 2.2 nF</option>
+          <option value="4.7">CT = 4.7 nF</option>
+          <option value="10" selected>CT = 10 nF</option>
+          <option value="47">CT = 47 nF</option>
+          <option value="100">CT = 100 nF</option>
+        </select>
+      </div>
+      <div class="chart-wrap"><canvas id="cv-freq"></canvas></div>
+      <div class="chart-probe-bar">
+        <div class="probe-header">
+          <span data-i18n="ch1Probe">Interactive R_T Probe (drag slider or tap chart)</span>
+          <span class="probe-readout" id="ch1-out">RT = 12.0 kΩ → f_osc = 8.33 kHz | PP f_out = 4.17 kHz</span>
+        </div>
+        <input type="range" id="ch1-sl" min="0.255" max="2.699" step="0.005" value="1.079">
+      </div>
+      <div class="scope-legend" id="ch1-leg"></div>
+    </div>
+
+    <!-- Individual Chart 2: Duty Cycle vs DTC -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><span class="dot" style="background:var(--amber)"></span><span data-i18n="ch2Title">2. Output Duty Cycle &amp; Dead-Time vs. DTC Voltage</span></div>
+      </div>
+      <div class="chart-wrap"><canvas id="cv-dtc"></canvas></div>
+      <div class="chart-probe-bar">
+        <div class="probe-header">
+          <span data-i18n="ch2Probe">Interactive V_DTC Probe (Pin 4: 0 – 3.5V)</span>
+          <span class="probe-readout" id="ch2-out" style="color:var(--amber)">V_DTC = 0.50 V → SE: 81.7% | PP: 40.9% | DT: 18.3%</span>
+        </div>
+        <input type="range" class="amber" id="ch2-sl" min="0" max="3.5" step="0.02" value="0.50">
+      </div>
+      <div class="scope-legend" id="ch2-leg"></div>
+    </div>
+
+    <!-- Individual Chart 3: Thermal Derating -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><span class="dot" style="background:var(--emerald)"></span><span data-i18n="ch3Title">3. Package Thermal Derating (P_D max vs. T_A)</span></div>
+      </div>
+      <div class="chart-wrap"><canvas id="cv-therm"></canvas></div>
+      <div class="chart-probe-bar">
+        <div class="probe-header">
+          <span data-i18n="ch3Probe">Interactive Ambient Temp T_A Probe (–40°C to 150°C)</span>
+          <span class="probe-readout" id="ch3-out" style="color:var(--emerald)">T_A = 40°C → N: 1.49W | D: 1.25W | NS: 1.15W | PW: 0.96W</span>
+        </div>
+        <input type="range" class="emerald" id="ch3-sl" min="-40" max="150" step="1" value="40">
+      </div>
+      <div class="scope-legend" id="ch3-leg"></div>
+    </div>
+
+    <!-- Individual Chart 4: V_CE(sat) vs Collector Current -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><span class="dot" style="background:var(--coral)"></span><span data-i18n="ch4Title">4. Output V_CE(sat) vs. Output Current (I_C / I_E)</span></div>
+      </div>
+      <div class="chart-wrap"><canvas id="cv-vce"></canvas></div>
+      <div class="chart-probe-bar">
+        <div class="probe-header">
+          <span data-i18n="ch4Probe">Interactive Output Current Probe (0 – 250 mA)</span>
+          <span class="probe-readout" id="ch4-out" style="color:var(--coral)">I_C = 150 mA → CE Typ: 0.39V (59mW) | EF Typ: 1.50V (225mW)</span>
+        </div>
+        <input type="range" class="coral" id="ch4-sl" min="0" max="250" step="2" value="150">
+      </div>
+      <div class="scope-legend" id="ch4-leg"></div>
+    </div>
+
+    <!-- Individual Chart 5: Error Amp Open-Loop Gain Bode -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><span class="dot" style="background:var(--violet)"></span><span data-i18n="ch5Title">5. Error Amplifier Open-Loop Gain vs. Frequency (Bode)</span></div>
+      </div>
+      <div class="chart-wrap"><canvas id="cv-bode"></canvas></div>
+      <div class="chart-probe-bar">
+        <div class="probe-header">
+          <span data-i18n="ch5Probe">Interactive Frequency Probe (1 Hz – 2 MHz Log)</span>
+          <span class="probe-readout" id="ch5-out" style="color:var(--violet)">f = 10.0 kHz → Gain = 38.1 dB (80×)</span>
+        </div>
+        <input type="range" class="violet" id="ch5-sl" min="0" max="6.3" step="0.02" value="4.0">
+      </div>
+      <div class="scope-legend" id="ch5-leg"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: PINOUT ==================== -->
+  <section id="view-pinout" class="tab-view">
+    <div class="pill-tabs" id="pin-filters">
+      <button type="button" class="pill active" data-group="all" data-i18n="pfAll">All 16 Pins</button>
+      <button type="button" class="pill" data-group="ea" data-i18n="pfEa">Error Amps</button>
+      <button type="button" class="pill" data-group="osc" data-i18n="pfOsc">Oscillator</button>
+      <button type="button" class="pill" data-group="ctrl" data-i18n="pfCtrl">Control / DTC</button>
+      <button type="button" class="pill" data-group="out" data-i18n="pfOut">Outputs Q1/Q2</button>
+      <button type="button" class="pill" data-group="pwr" data-i18n="pfPwr">Power / REF</button>
+    </div>
+
+    <div class="pinout-layout">
+      <div class="ic-svg-wrap">
+        <svg id="icPinSvg" viewBox="0 0 420 430" width="100%" style="max-width:410px;height:auto;" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+
+      <div class="card" id="pin-detail-card" style="margin-bottom:0;">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="ver-badge" id="pd-num" style="font-size:0.82rem;">PIN 1</span>
+            <span id="pd-name">1IN+</span>
+          </div>
+          <span class="badge info" id="pd-type">Input</span>
+        </div>
+        <div id="pd-short" style="font-size:0.9rem;font-weight:600;margin-bottom:8px;color:var(--cyan);"></div>
+        <p id="pd-desc" style="font-size:0.84rem;color:var(--text-muted);margin-bottom:12px;line-height:1.7;"></p>
+
+        <div class="kpi" style="margin-bottom:10px;">
+          <div class="kpi-label" data-i18n="pdLimitsLbl">Operating Range / Key Spec</div>
+          <div class="kpi-val" id="pd-spec" style="font-size:0.88rem;color:var(--amber);">–0.3 V to VCC – 2 V</div>
+        </div>
+
+        <div class="alert-box ok" id="pd-tip" style="margin-top:0;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 5: DATASHEET & GUIDE ==================== -->
+  <section id="view-ds" class="tab-view">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><span class="dot" style="background:var(--emerald)"></span><span data-i18n="dsTitle">TI TL494 Datasheet Specifications (SLVS074J)</span></div>
+        <input type="text" id="ds-search" placeholder="Search parameter (e.g. VREF, RT, 200mA)..." style="max-width:280px;font-size:0.82rem;">
+      </div>
+
+      <div class="pill-tabs" id="ds-tabs">
+        <button type="button" class="pill active" data-ds="abs" data-i18n="dsAbs">Absolute Max</button>
+        <button type="button" class="pill" data-ds="rec" data-i18n="dsRec">Recommended</button>
+        <button type="button" class="pill" data-ds="elec" data-i18n="dsElec">Electrical Specs</button>
+        <button type="button" class="pill" data-ds="therm" data-i18n="dsTherm">Packages &amp; Thermal</button>
+      </div>
+
+      <div class="table-wrap">
+        <table id="ds-table">
+          <thead><tr id="ds-thead"></tr></thead>
+          <tbody id="ds-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><span class="dot" style="background:var(--violet)"></span><span data-i18n="guideTitle">Practical Learning Guide — Master the TL494</span></div>
+      </div>
+      <div id="guide-list"></div>
+
+      <div class="source-footer">
+        <span data-i18n="srcLabel">Official Reference: Texas Instruments TL494 Datasheet (SLVS074J) &amp; App Note (SLVA001E)</span>
+        <span>
+          <a href="https://www.ti.com/lit/gpn/TL494" target="_blank" rel="noopener">TI SLVS074J</a> ·
+          <a href="https://www.ti.com/lit/pdf/slva001" target="_blank" rel="noopener">TI SLVA001E</a> ·
+          <a href="https://www.onsemi.com/download/data-sheet/pdf/tl494-d.pdf" target="_blank" rel="noopener">onsemi TL494/D</a>
+        </span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav" aria-label="Main Navigation">
+  <div class="bottom-nav-inner">
+    <button type="button" class="nav-item active" data-view="circuits">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><path d="M10 6.5h4M17.5 10v4M6.5 10v7.5H14"></path></svg>
+      <span data-i18n="navCircuits">Circuits</span>
+    </button>
+    <button type="button" class="nav-item" data-view="calc">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="11" x2="10" y2="11"></line><line x1="14" y1="11" x2="16" y2="11"></line><line x1="8" y1="16" x2="10" y2="16"></line><line x1="14" y1="16" x2="16" y2="16"></line></svg>
+      <span data-i18n="navCalc">Calculators</span>
+    </button>
+    <button type="button" class="nav-item" data-view="charts">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+      <span data-i18n="navCharts">Charts</span>
+    </button>
+    <button type="button" class="nav-item" data-view="pinout">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="6" y="4" width="12" height="16" rx="2"></rect><path d="M2 8h4M2 12h4M2 16h4M18 8h4M18 12h4M18 16h4"></path></svg>
+      <span data-i18n="navPinout">Pinout</span>
+    </button>
+    <button type="button" class="nav-item" data-view="ds">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+      <span data-i18n="navDs">Datasheet</span>
+    </button>
+  </div>
+</nav>
+
+<script>
+(function() {
+  'use strict';
+
+  /* ==================== I18N DICTIONARY ==================== */
+  const I18N = {
+    en: {
+      appTitle: 'TL494 Lab',
+      appSub: 'Interactive Circuits, Charts & Datasheet',
+      navCircuits: 'Circuits', navCalc: 'Calculators', navCharts: 'Charts', navPinout: 'Pinout', navDs: 'Datasheet',
+      prTiBuck: '1. TI 5V/10A Buck', prInverter: '2. 12V→310V Push-Pull Inverter',
+      prHalfBridge: '3. ATX Half-Bridge 12V/15A', prLabPsu: '4. Lab Adjustable Buck PSU', prPwmDim: '5. DC Motor / LED PWM Driver',
+      btnReset: 'Reset Defaults', btnSchCad: 'Interactive CAD Schematic', btnSchRef: 'Reference Schematic Image',
+      cirClickHint: 'Tip: Tap any component box on the schematic to highlight and edit its value below. All calculations update immediately.',
+      ckFout: 'Switching Freq f_out', ckVout: 'Regulated V_out', ckDuty: 'Operating Duty & Dead-Time', ckIlim: 'Current Limit & Ripple',
+      cirEditTitle: 'Edit Pre-Built Component Values',
+      pVin: 'Input Supply V_in (V)', pRt: 'Timing Resistor R_T (kΩ)', pCt: 'Timing Capacitor C_T (nF)',
+      pVdtc: 'DTC Voltage V_DTC (V) [0–3.3]', pRtop: 'Feedback R_top (kΩ)', pRbot: 'Feedback R_bot (kΩ)',
+      pVref: 'EA1 Ref Voltage V_set (V)', pRshunt: 'Current Shunt R_shunt (Ω)', pVsense: 'EA2 Current Ref V_ilim (V)',
+      pIload: 'Load Current I_load (A)', pMode: 'Pin 13 Output Mode',
+      calcTabOsc: 'Oscillator RT / CT', calcTabDtc: 'Dead-Time & Soft-Start', calcTabEa: 'Error Amp & Shunt', calcTabTherm: 'Thermal & Power',
+      oscCalcTitle: 'Oscillator Frequency & RT/CT Calculator',
+      oscFwd: 'RT, CT → Frequency', oscRev: 'Target Freq → RT',
+      inRT: 'Timing Resistor R_T (kΩ) [1.8 – 500]', inTargetF: 'Target Output Frequency f_out (kHz)',
+      inCT: 'Timing Capacitor C_T (nF) [0.47 – 10000]', inMode: 'Output Mode (Pin 13)',
+      optPP: 'Push-Pull (Pin 13 = VREF → f_out = f_osc / 2)', optSE: 'Single-Ended (Pin 13 = GND → f_out = f_osc)',
+      inFormula: 'Formula Constant',
+      resFosc: 'Oscillator f_osc', resFout: 'Output f_out', resRT: 'Calculated / E24 R_T', resIchg: 'Charge Current I_CHG', resRamp: 'Sawtooth: 0 → 3.0 V',
+      dtcCalcTitle: 'Dead-Time Control (DTC) & Soft-Start Calculator',
+      inTargetDT: 'Target Min Dead-Time (% of Osc Cycle) [3.3 – 95%]', inDtcFosc: 'Oscillator Frequency f_osc (kHz)',
+      inR2: 'Lower Resistor R2 to GND (kΩ)', inTss: 'Desired Soft-Start Time t_SS (ms)',
+      resVdtc: 'Required V_DTC (Pin 4)', resR1: 'Upper Resistor R1 (from 5V REF)', resDtUs: 'Dead-Time Duration', resCss: 'Soft-Start Cap C_SS', resCssHint: 'Connect Pin 14 (REF) → Pin 4',
+      eaCalcTitle: 'Error Amp 1 (Voltage Feedback) & Error Amp 2 (Current Limit)',
+      ea1Sub: 'EA1: Voltage Feedback Divider', ea2Sub: 'EA2: Current Limit Shunt',
+      inVout: 'Target Output Voltage V_out (V)', inVset: 'Reference Voltage (V) [≤ 5V]', inRbot: 'Lower Resistor R_bot (kΩ)', resRtop: 'Calculated R_top',
+      inImax: 'Max Current Limit I_max (A)', inRshunt: 'Shunt Resistor R_shunt (Ω)', resVsense: 'Sense Voltage V_sense', resRefDiv: '5V REF Divider (R_low = 1kΩ)',
+      thermCalcTitle: 'Package Power Dissipation & Junction Temperature',
+      inPkg: 'IC Package (TI R_θJA)', inOutCfg: 'Output Stage Configuration',
+      optCE: 'Common-Emitter (V_CE(sat) ≈ 0.5V typ / 1.3V max)', optEF: 'Emitter-Follower (V_CE(sat) ≈ 1.65V typ / 2.5V max)',
+      inVcc: 'Supply Voltage V_CC (V) [7 – 40V]', inIload: 'Avg Output Current / Ch (mA) [0 – 200]', inTa: 'Ambient Temperature T_A (°C)', inTDuty: 'Combined Duty Cycle (%)',
+      resPtot: 'Est. Power P_total', resTj: 'Est. Junction Temp T_J', resMargin: 'Thermal Margin', resStatus: 'Thermal Status',
+      ch1Title: '1. Oscillator Frequency vs. R_T & C_T (Log-Log)',
+      ch1Probe: 'Interactive R_T Probe (drag slider or tap chart)',
+      ch2Title: '2. Output Duty Cycle & Dead-Time vs. DTC Voltage',
+      ch2Probe: 'Interactive V_DTC Probe (Pin 4: 0 – 3.5V)',
+      ch3Title: '3. Package Thermal Derating (P_D max vs. T_A)',
+      ch3Probe: 'Interactive Ambient Temp T_A Probe (–40°C to 150°C)',
+      ch4Title: '4. Output V_CE(sat) vs. Output Current (I_C / I_E)',
+      ch4Probe: 'Interactive Output Current Probe (0 – 250 mA)',
+      ch5Title: '5. Error Amplifier Open-Loop Gain vs. Frequency (Bode)',
+      ch5Probe: 'Interactive Frequency Probe (1 Hz – 2 MHz Log)',
+      pfAll: 'All 16 Pins', pfEa: 'Error Amps', pfOsc: 'Oscillator', pfCtrl: 'Control / DTC', pfOut: 'Outputs Q1/Q2', pfPwr: 'Power / REF',
+      pdLimitsLbl: 'Operating Range / Key Spec',
+      dsTitle: 'TI TL494 Datasheet Specifications (SLVS074J)',
+      dsAbs: 'Absolute Max', dsRec: 'Recommended', dsElec: 'Electrical Specs', dsTherm: 'Packages & Thermal',
+      guideTitle: 'Practical Learning Guide — Master the TL494',
+      srcLabel: 'Official Reference: Texas Instruments TL494 Datasheet (SLVS074J) & App Note (SLVA001E)',
+      searchPh: 'Search parameter (e.g. VREF, RT, 200mA)...',
+      safe: 'Safe', caution: 'Warm / Caution', danger: 'Over-Temp Risk!'
+    },
+    fa: {
+      appTitle: 'آزمایشگاه TL494',
+      appSub: 'مدارهای آماده تعاملی، نمودارها و دیتاشیت',
+      navCircuits: 'مدارها', navCalc: 'ماشین‌حساب', navCharts: 'نمودارها', navPinout: 'پایه‌ها', navDs: 'دیتاشیت',
+      prTiBuck: '۱. مبدل باک 5V/10A (دیتاشیت TI)', prInverter: '۲. اینورتر پوش‌پول 12V→310V',
+      prHalfBridge: '۳. پاور نیم‌پل ATX (12V/15A)', prLabPsu: '۴. منبع تغذیه آزمایشگاهی باک', prPwmDim: '۵. درایور PWM موتور / LED',
+      btnReset: 'بازنشانی پیش‌فرض', btnSchCad: 'شماتیک تعاملی CAD', btnSchRef: 'تصویر شماتیک مرجع',
+      cirClickHint: 'نکته: روی هر قطعه در شماتیک کلیک یا لمس کنید تا فیلد آن پایین هایلایت شود و مقدارش را تغییر دهید. تمام محاسبات آنی به‌روز می‌شوند.',
+      ckFout: 'فرکانس سوئیچینگ f_out', ckVout: 'ولتاژ خروجی رگوله‌شده', ckDuty: 'دیوتی سایکل و زمان مرده', ckIlim: 'محدودکننده جریان و ریپل',
+      cirEditTitle: 'تغییر مقادیر قطعات مدار آماده',
+      pVin: 'ولتاژ ورودی V_in (ولت)', pRt: 'مقاومت زمان‌بندی R_T (کیلو اهم)', pCt: 'خازن زمان‌بندی C_T (نانوفاراد)',
+      pVdtc: 'ولتاژ DTC پایه ۴ (ولت) [۰–۳.۳]', pRtop: 'مقاومت فیدبک بالا R_top (کیلو اهم)', pRbot: 'مقاومت فیدبک پایین R_bot (کیلو اهم)',
+      pVref: 'ولتاژ مرجع EA1 (ولت)', pRshunt: 'مقاومت شنت جریان R_shunt (اهم)', pVsense: 'آستانه جریان EA2 (ولت)',
+      pIload: 'جریان بار I_load (آمپر)', pMode: 'مد خروجی پایه ۱۳',
+      calcTabOsc: 'نوسان‌ساز RT / CT', calcTabDtc: 'زمان مرده و سافت‌استارت', calcTabEa: 'تقویت‌کننده خطا و شنت', calcTabTherm: 'توان و حرارت',
+      oscCalcTitle: 'ماشین‌حساب فرکانس نوسان‌ساز و RT/CT',
+      oscFwd: 'محاسبه فرکانس از RT و CT', oscRev: 'محاسبه RT از فرکانس هدف',
+      inRT: 'مقاومت زمان‌بندی R_T (کیلو اهم) [۱.۸ تا ۵۰۰]', inTargetF: 'فرکانس خروجی هدف f_out (کیلوهرتز)',
+      inCT: 'خازن زمان‌بندی C_T (نانوفاراد) [۰.۴۷ تا ۱۰۰۰۰]', inMode: 'مد خروجی (پایه ۱۳)',
+      optPP: 'پوش‌پول (پایه ۱۳ به VREF ← فرکانس نصف)', optSE: 'تک‌انتهایی (پایه ۱۳ به GND ← فرکانس برابر)',
+      inFormula: 'ضریب فرمول',
+      resFosc: 'فرکانس نوسان‌ساز f_osc', resFout: 'فرکانس خروجی f_out', resRT: 'مقدار R_T (استاندارد E24)', resIchg: 'جریان شارژ I_CHG', resRamp: 'موج دندانه‌اره‌ای: ۰ تا ۳ ولت',
+      dtcCalcTitle: 'ماشین‌حساب زمان مرده (DTC) و راه‌اندازی نرم (Soft-Start)',
+      inTargetDT: 'حداقل زمان مرده هدف (درصد سیکل) [۳.۳ تا ۹۵٪]', inDtcFosc: 'فرکانس نوسان‌ساز f_osc (کیلوهرتز)',
+      inR2: 'مقاومت پایین تقسیم‌کننده R2 به زمین (کیلو اهم)', inTss: 'زمان راه‌اندازی نرم دلخواه t_SS (میلی‌ثانیه)',
+      resVdtc: 'ولتاژ مورد نیاز DTC (پایه ۴)', resR1: 'مقاومت بالا R1 (از ۵V REF)', resDtUs: 'مدت زمان مرده', resCss: 'خازن سافت‌استارت C_SS', resCssHint: 'اتصال بین پایه ۱۴ (REF) و پایه ۴',
+      eaCalcTitle: 'تقویت‌کننده خطای ۱ (فیدبک ولتاژ) و ۲ (محدودکننده جریان)',
+      ea1Sub: 'EA1: تقسیم‌کننده فیدبک ولتاژ', ea2Sub: 'EA2: مقاومت شنت محدودکننده جریان',
+      inVout: 'ولتاژ خروجی هدف V_out (ولت)', inVset: 'ولتاژ مرجع مقایسه (ولت) [حداکثر ۵ ولت]', inRbot: 'مقاومت پایین R_bot (کیلو اهم)', resRtop: 'مقاومت بالا R_top',
+      inImax: 'حداکثر جریان مجاز I_max (آمپر)', inRshunt: 'مقاومت شنت R_shunt (اهم)', resVsense: 'ولتاژ سنس V_sense', resRefDiv: 'تقسیم‌کننده ۵V REF (با R_low = 1kΩ)',
+      thermCalcTitle: 'محاسبه تلفات توان پکیج و دمای جانکشن (T_J)',
+      inPkg: 'پکیج آی‌سی (مقاومت حرارتی TI)', inOutCfg: 'آرایش طبقه خروجی',
+      optCE: 'امیتر مشترک (V_CE(sat) ≈ 0.5V نمونه / 1.3V حداکثر)', optEF: 'امیتر فالوور (V_CE(sat) ≈ 1.65V نمونه / 2.5V حداکثر)',
+      inVcc: 'ولتاژ تغذیه V_CC (ولت) [۷ تا ۴۰]', inIload: 'جریان متوسط هر خروجی (میلی‌آمپر) [۰ تا ۲۰۰]', inTa: 'دمای محیط T_A (درجه سانتی‌گراد)', inTDuty: 'مجموع دیوتی سایکل (%)',
+      resPtot: 'توان تلفاتی تخمینی P_total', resTj: 'دمای جانکشن T_J', resMargin: 'حاشیه ایمنی حرارتی', resStatus: 'وضعیت حرارتی',
+      ch1Title: '۱. فرکانس نوسان‌ساز بر حسب R_T و C_T (لگاریتمی)',
+      ch1Probe: 'پراب تعاملی R_T (اسلایدر را بکشید یا روی نمودار لمس کنید)',
+      ch2Title: '۲. دیوتی سایکل خروجی و زمان مرده بر حسب ولتاژ DTC',
+      ch2Probe: 'پراب تعاملی ولتاژ DTC (پایه ۴: ۰ تا ۳.۵ ولت)',
+      ch3Title: '۳. نمودار حرارتی پکیج‌ها (حداکثر توان بر حسب دمای محیط)',
+      ch3Probe: 'پراب تعاملی دمای محیط T_A (از ۴۰- تا ۱۵۰ درجه)',
+      ch4Title: '۴. ولتاژ اشباع خروجی V_CE(sat) بر حسب جریان کلکتور',
+      ch4Probe: 'پراب تعاملی جریان خروجی (۰ تا ۲۵۰ میلی‌آمپر)',
+      ch5Title: '۵. پاسخ فرکانسی حلقه باز تقویت‌کننده خطا (نمودار بود)',
+      ch5Probe: 'پراب تعاملی فرکانس (۱ هرتز تا ۲ مگاهرتز لگاریتمی)',
+      pfAll: 'همه ۱۶ پایه', pfEa: 'تقویت‌کننده خطا', pfOsc: 'نوسان‌ساز', pfCtrl: 'کنترل / DTC', pfOut: 'خروجی Q1/Q2', pfPwr: 'تغذیه / REF',
+      pdLimitsLbl: 'محدوده کاری / مشخصه کلیدی',
+      dsTitle: 'مشخصات دیتاشیت رسمی تگزاس اینسترومنتس (SLVS074J)',
+      dsAbs: 'حداکثر مطلق', dsRec: 'شرایط پیشنهادی', dsElec: 'مشخصات الکتریکی', dsTherm: 'پکیج و حرارت',
+      guideTitle: 'راهنمای کاربردی — درک عمیق آی‌سی TL494',
+      srcLabel: 'مرجع رسمی: دیتاشیت Texas Instruments TL494 (SLVS074J) و یادداشت کاربردی SLVA001E',
+      searchPh: 'جستجوی پارامتر (مثلاً VREF، RT، 200mA)...',
+      safe: 'ایمن', caution: 'نسبتاً داغ / احتیاط', danger: 'خطر دمای بیش‌ازحد!'
+    }
+  };
+
+  /* ==================== PRE-BUILT CIRCUITS ==================== */
+  const PRESETS = {
+    ti_buck: {
+      topo: 'buck',
+      title: { en:'TI Datasheet 5V / 10A Buck Converter (SLVA001E)', fa:'مبدل باک ۵ ولت / ۱۰ آمپر (مدار رسمی دیتاشیت TI)' },
+      desc: { en:'Classic reference buck design from TI SLVS074/SLVA001E: 32V DC input stepped down to 5.0V @ 10A at 20 kHz Single-Ended.',
+              fa:'مدار مرجع دیتاشیت تگزاس اینسترومنتس: کاهش ولتاژ ۳۲ ولت ورودی به ۵ ولت و ۱۰ آمپر در فرکانس ۲۰ کیلوهرتز (مد تک‌انتهایی).' },
+      lLabel: { en:'Output Inductor L (µH)', fa:'سلف خروجی L (میکروهانری)' },
+      refImg: 'https://circuitdigest.com/sites/default/files/circuitdiagram/Buck-Converter-Circuit-Diagram.png',
+      refSource: 'https://circuitdigest.com/electronic-circuits/high-power-high-efficiency-tl494-buck-converter-circuit-diagram',
+      refLabel: 'Real TL494 Buck Converter Schematic (CircuitDigest / TI SLVA001E)',
+      defaults: { vin:32, rt:50, ct:1.0, vdtc:0.0, rtop:10, rbot:10, vref:2.5, rshunt:0.05, vsense:0.5, lval:100, iload:10, mode:'single' }
+    },
+    inverter: {
+      topo: 'pushpull',
+      title: { en:'12V DC → 310V DC Push-Pull Inverter Stage', fa:'طبقه اینورتر پوش‌پول ۱۲ ولت به ۳۱۰ ولت DC' },
+      desc: { en:'Center-tapped push-pull transformer driver (Pin 13 = VREF) with safe dead-time to prevent MOSFET shoot-through.',
+              fa:'درایور ترانسفورماتور پوش‌پول با سر وسط (پایه ۱۳ به VREF) همراه با زمان مرده ایمن برای جلوگیری از اتصال کوتاه ماسفت‌ها.' },
+      lLabel: { en:'Transformer Turns Ratio (Ns / Np)', fa:'نسبت دور ترانسفورماتور (Ns / Np)' },
+      refImg: 'https://circuitdigest.com/sites/default/files/circuitdiagram/TL494-Inverter-Circuit-Schematic.png',
+      refSource: 'https://circuitdigest.com/electronic-circuits/pwm-inverter-cirrcuit-using-tl494',
+      refLabel: 'Real TL494 Push-Pull MOSFET Inverter Schematic (CircuitDigest)',
+      defaults: { vin:12, rt:10, ct:2.2, vdtc:0.35, rtop:610, rbot:5, vref:2.5, rshunt:0.01, vsense:0.30, lval:30, iload:1.0, mode:'pushpull' }
+    },
+    halfbridge: {
+      topo: 'halfbridge',
+      title: { en:'ATX-Style Half-Bridge SMPS (12V / 15A)', fa:'منبع تغذیه نیم‌پل ATX (۱۲ ولت / ۱۵ آمپر)' },
+      desc: { en:'310V DC bus split via half-bridge capacitors (V_pri = V_in / 2) driving a step-down isolation transformer in Push-Pull mode.',
+              fa:'باس ۳۱۰ ولت DC با خازن‌های نیم‌پل (ولتاژ اولیه نصف V_in) برای درایو ترانس ایزوله در حالت پوش‌پول.' },
+      lLabel: { en:'Transformer Step-Down Ratio (Np / Ns)', fa:'نسبت کاهنده ترانس (Np / Ns)' },
+      refImg: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Tl494_ATX_Power_Supply_Schematic.gif/1280px-Tl494_ATX_Power_Supply_Schematic.gif',
+      refSource: 'https://commons.wikimedia.org/wiki/File:Tl494_ATX_Power_Supply_Schematic.gif',
+      refLabel: 'Real TL494 ATX Half-Bridge SMPS Schematic (Wikimedia Commons)',
+      defaults: { vin:310, rt:15, ct:1.0, vdtc:0.25, rtop:38, rbot:10, vref:2.5, rshunt:0.03, vsense:0.45, lval:6.5, iload:15, mode:'pushpull' }
+    },
+    lab_psu: {
+      topo: 'buck',
+      title: { en:'Adjustable Lab Buck Power Supply (1.25–30V / 5A)', fa:'منبع تغذیه آزمایشگاهی متغیر باک (۱.۲۵ تا ۳۰ ولت / ۵ آمپر)' },
+      desc: { en:'Higher-frequency 45 kHz buck converter using EA1 for adjustable output voltage and EA2 for adjustable current limiting.',
+              fa:'مبدل باک ۴۵ کیلوهرتز با کنترل ولتاژ از طریق EA1 و محدودکننده جریان دقیق از طریق EA2.' },
+      lLabel: { en:'Output Inductor L (µH)', fa:'سلف خروجی L (میکروهانری)' },
+      refImg: 'https://circuitdigest.com/sites/default/files/circuitdiagram/Buck-Converter-Circuit-Diagram.png',
+      refSource: 'https://circuitdigest.com/electronic-circuits/high-power-high-efficiency-tl494-buck-converter-circuit-diagram',
+      refLabel: 'Real TL494 Adjustable CV/CC Buck Schematic (CircuitDigest / TI SLVA001E)',
+      defaults: { vin:36, rt:10, ct:2.2, vdtc:0.10, rtop:38, rbot:10, vref:2.5, rshunt:0.10, vsense:0.50, lval:68, iload:5, mode:'single' }
+    },
+    pwm_dimmer: {
+      topo: 'pwm',
+      title: { en:'Variable-Duty DC Motor / LED PWM Driver', fa:'درایور PWM موتور DC و دیمر LED با کنترل DTC' },
+      desc: { en:'Open-loop PWM speed/brightness controller: adjust V_DTC (Pin 4 potentiometer) from 0V to 3.3V to vary average output voltage from 96% down to 0%.',
+              fa:'کنترلر سرعت موتور یا نور LED حلقه باز: با تغییر ولتاژ پایه ۴ (DTC) از ۰ تا ۳.۳ ولت، دیوتی سایکل و ولتاژ متوسط خروجی از ۹۶٪ تا ۰٪ تغییر می‌کند.' },
+      lLabel: { en:'Load Resistance R_load (Ω)', fa:'مقاومت بار R_load (اهم)' },
+      refImg: 'https://circuitdigest.com/sites/default/files/circuitdiagram/TL494-Inverter-Circuit-Schematic.png',
+      refSource: 'https://www.ti.com/lit/gpn/TL494',
+      refLabel: 'Real TL494 MOSFET Gate-Drive Reference (TI SLVS074J / CircuitDigest)',
+      defaults: { vin:24, rt:10, ct:4.7, vdtc:0.80, rtop:10, rbot:10, vref:5.0, rshunt:0.05, vsense:0.40, lval:3, iload:8, mode:'single' }
+    }
+  };
+
+  /* ==================== PINOUT DATA (TI SLVS074J) ==================== */
+  const PINS = [
+    { num:1, name:'1IN+', group:'ea', io:'I', spec:'–0.3 V to VCC – 2 V',
+      short:{ en:'Error Amplifier 1 Non-Inverting Input', fa:'ورودی غیرمعکوس‌کننده تقویت‌کننده خطای ۱' },
+      desc:{ en:'Usually connected to the output voltage divider to sense the regulated output voltage. When 1IN+ rises above 1IN-, Error Amp 1 output (Pin 3) rises, reducing PWM duty cycle.',
+             fa:'معمولاً به تقسیم‌کننده مقاومتی خروجی متصل می‌شود تا ولتاژ خروجی را نمونه‌برداری کند. با افزایش ولتاژ 1IN+ نسبت به 1IN-، ولتاژ پایه ۳ بالا رفته و دیوتی سایکل کم می‌شود.' },
+      tip:{ en:'Tip: Keep input voltage below VCC – 2 V to stay inside the common-mode input range.',
+            fa:'نکته طراحی: ولتاژ این پایه همیشه باید حداقل ۲ ولت کمتر از VCC باشد تا در محدوده مد مشترک باقی بماند.' } },
+    { num:2, name:'1IN-', group:'ea', io:'I', spec:'–0.3 V to VCC – 2 V',
+      short:{ en:'Error Amplifier 1 Inverting Input', fa:'ورودی معکوس‌کننده تقویت‌کننده خطای ۱' },
+      desc:{ en:'Typically connected to the 5V REF (Pin 14) or a divided reference voltage (e.g., 2.5V). Also serves as the return node for the RC feedback compensation network from Pin 3.',
+             fa:'معمولاً به ولتاژ مرجع ۵ ولت (پایه ۱۴) یا نصف آن (۲.۵ ولت) وصل می‌شود. همچنین محل اتصال شبکه جبرانساز RC از پایه ۳ (FEEDBACK) برای پایداری حلقه کنترل است.' },
+      tip:{ en:'Tip: Add a series R-C compensation network between Pin 3 and Pin 2 to prevent oscillation.',
+            fa:'نکته طراحی: برای جلوگیری از نوسان و نویز در منبع تغذیه، یک شبکه R-C سری بین پایه ۳ و پایه ۲ قرار دهید.' } },
+    { num:3, name:'FEEDBACK', group:'ctrl', io:'I/O', spec:'0.5 V – 4.5 V (0% duty @ 3.4V typ)',
+      short:{ en:'Error Amplifiers Output / PWM Comparator Input', fa:'خروجی تقویت‌کننده‌های خطا / ورودی مقایسه‌گر PWM' },
+      desc:{ en:'Both Error Amplifiers (EA1 & EA2) OR-tie internally through diodes to this node (0.7 mA internal sink). Rising voltage here directly narrows the PWM pulse width.',
+             fa:'خروجی هر دو تقویت‌کننده خطا از طریق دیود داخلی به این پایه وصل است (جریان سینک داخلی ۰.۷ میلی‌آمپر). هرچه ولتاژ این پایه بالاتر برود، عرض پالس خروجی کمتر می‌شود.' },
+      tip:{ en:'Tip: You can measure Pin 3 with a multimeter to check if the feedback loop is actively regulating (~1.0V to 3.0V).',
+            fa:'نکته عیب‌یابی: با اندازه‌گیری ولتاژ پایه ۳ می‌توانید بفهمید حلقه فیدبک در حال رگولاسیون است یا خیر (معمولاً بین ۱ تا ۳ ولت).' } },
+    { num:4, name:'DTC', group:'ctrl', io:'I', spec:'0 V – 3.3 V (Internal 110 mV offset)',
+      short:{ en:'Dead-Time Control Comparator Input', fa:'ورودی کنترل زمان مرده (Dead-Time Control)' },
+      desc:{ en:'Controls minimum off-time linearly from ~3% (at 0V) to 100% (at 3.3V). Ideal for implementing Soft-Start with a single capacitor to VREF (Pin 14) and resistor to GND.',
+             fa:'حداقل زمان خاموشی خروجی‌ها را به‌صورت خطی از حدود ۳٪ (در ۰ ولت) تا ۱۰۰٪ (در ۳.۳ ولت) کنترل می‌کند. بهترین پایه برای پیاده‌سازی راه‌اندازی نرم (Soft-Start) با یک خازن به پایه ۱۴ است.' },
+      tip:{ en:'Tip: Pulling Pin 4 above 3.3V cleanly shuts down both outputs without disturbing the error amplifiers.',
+            fa:'نکته طراحی: اعمال ولتاژ بالای ۳.۳ ولت به پایه ۴، هر دو خروجی را به‌طور کامل و ایمن خاموش (Shutdown) می‌کند.' } },
+    { num:5, name:'CT', group:'osc', io:'—', spec:'0.47 nF – 10,000 nF (0–3V Sawtooth)',
+      short:{ en:'Oscillator Timing Capacitor', fa:'پایه خازن زمان‌بندی نوسان‌ساز' },
+      desc:{ en:'External timing capacitor charged by constant current (3V / RT) to produce a linear 0V-to-3V sawtooth waveform, then rapidly discharged.',
+             fa:'خازن زمان‌بندی خارجی که با جریان ثابت (3V / RT) شارژ شده و موج دندانه‌اره‌ای خطی ۰ تا ۳ ولت می‌سازد، سپس سریعاً دشارژ می‌شود.' },
+      tip:{ en:'Tip: Use a low-drift film (polyester/polypropylene) or C0G/NP0 ceramic capacitor close to Pin 5 and GND.',
+            fa:'نکته طراحی: از خازن پلی‌استر، پلی‌پروپیلن یا سرامیکی C0G/NP0 با پایداری دمایی بالا و بسیار نزدیک به پایه ۵ و زمین استفاده کنید.' } },
+    { num:6, name:'RT', group:'osc', io:'—', spec:'1.8 kΩ – 500 kΩ (I_chg = 3V / RT)',
+      short:{ en:'Oscillator Timing Resistor', fa:'پایه مقاومت زمان‌بندی نوسان‌ساز' },
+      desc:{ en:'Sets the constant charging current for CT. Recommended range is 1.8 kΩ to 500 kΩ. Connecting RT directly to VREF disables the internal oscillator for slave sync mode.',
+             fa:'جریان ثابت شارژ خازن CT را تعیین می‌کند (بازه پیشنهادی ۱.۸ تا ۵۰۰ کیلو اهم). اتصال پایه ۶ به VREF نوسان‌ساز داخلی را برای همگام‌سازی (Slave Mode) غیرفعال می‌کند.' },
+      tip:{ en:'Tip: Use 1% metal-film resistors for accurate switching frequency.',
+            fa:'نکته طراحی: برای دقت بالای فرکانس سوئیچینگ از مقاومت متال‌فیلم ۱٪ استفاده کنید.' } },
+    { num:7, name:'GND', group:'pwr', io:'—', spec:'0 V Reference',
+      short:{ en:'Circuit Ground', fa:'زمین مدار (GND)' },
+      desc:{ en:'Reference ground for internal 5V regulator, oscillator, error amplifiers, and control logic.',
+             fa:'زمین مرجع برای رگولاتور داخلی ۵ ولت، نوسان‌ساز، تقویت‌کننده‌های خطا و مدار منطقی داخلی.' },
+      tip:{ en:'Tip: Star-ground the small-signal ground (CT, RT, REF, EA) separately from high-current power switching ground.',
+            fa:'نکته PCB: زمین سیگنال کوچک (CT، RT، REF) را از زمین جریان بالای ترانزیستورهای قدرت جدا و در یک نقطه (Star Ground) متصل کنید.' } },
+    { num:8, name:'C1', group:'out', io:'O', spec:'40 V max rec / 200 mA max rec',
+      short:{ en:'Output Transistor Q1 Collector', fa:'کلکتور ترانزیستور خروجی Q1' },
+      desc:{ en:'Uncommitted NPN collector of output transistor Q1. Connect to VCC for emitter-follower drive, or to load/pull-up resistor for common-emitter sink drive.',
+             fa:'کلکتور آزاد ترانزیستور خروجی NPN شماره ۱. در آرایش امیتر فالوور به VCC و در آرایش امیتر مشترک به بار یا مقاومت پول‌آپ متصل می‌شود.' },
+      tip:{ en:'Tip: Never exceed 200 mA continuous (250 mA abs max); add an external totem-pole driver for large MOSFETs.',
+            fa:'نکته طراحی: جریان هر خروجی را زیر ۲۰۰ میلی‌آمپر نگه دارید؛ برای درایو ماسفت‌های بزرگ از درایور توتم‌پول خارجی استفاده کنید.' } },
+    { num:9, name:'E1', group:'out', io:'O', spec:'200 mA max rec (V_CE(sat) 0.5V CE)',
+      short:{ en:'Output Transistor Q1 Emitter', fa:'امیتر ترانزیستور خروجی Q1' },
+      desc:{ en:'Uncommitted NPN emitter of output transistor Q1. Ground E1 for common-emitter mode, or use E1 as the positive pulse output (with pull-down resistor) in emitter-follower mode.',
+             fa:'امیتر آزاد ترانزیستور Q1. در مد امیتر مشترک به GND وصل می‌شود و در مد امیتر فالوور به‌عنوان خروجی پالس مثبت (همراه با مقاومت پول‌داون) عمل می‌کند.' },
+      tip:{ en:'Tip: Common-emitter mode (E1=GND) has much lower V_CE(sat) (0.5V vs 1.65V) and less IC heating.',
+            fa:'نکته طراحی: مد امیتر مشترک (E1 به زمین) افت ولتاژ بسیار کمتری (۰.۵ در برابر ۱.۶۵ ولت) دارد و آی‌سی خنک‌تر می‌ماند.' } },
+    { num:10, name:'E2', group:'out', io:'O', spec:'200 mA max rec (V_CE(sat) 0.5V CE)',
+      short:{ en:'Output Transistor Q2 Emitter', fa:'امیتر ترانزیستور خروجی Q2' },
+      desc:{ en:'Uncommitted NPN emitter of output transistor Q2. Alternates 180° with Q1 in Push-Pull mode, or fires identically in parallel with Q1 in Single-Ended mode.',
+             fa:'امیتر آزاد ترانزیستور Q2. در حالت پوش‌پول با اختلاف فاز ۱۸۰ درجه نسبت به Q1 و در حالت تک‌انتهایی هم‌زمان و موازی با Q1 عمل می‌کند.' },
+      tip:{ en:'Tip: In Single-Ended mode, you can parallel Q1 and Q2 (C1+C2, E1+E2) to double drive capability to 400 mA.',
+            fa:'نکته طراحی: در حالت تک‌انتهایی می‌توانید Q1 و Q2 را موازی کنید تا توان جریان خروجی به ۴۰۰ میلی‌آمپر برسد.' } },
+    { num:11, name:'C2', group:'out', io:'O', spec:'40 V max rec / 200 mA max rec',
+      short:{ en:'Output Transistor Q2 Collector', fa:'کلکتور ترانزیستور خروجی Q2' },
+      desc:{ en:'Uncommitted NPN collector of output transistor Q2. Rated to 40V recommended (41V absolute max).',
+             fa:'کلکتور آزاد ترانزیستور خروجی Q2. ولتاژ کاری پیشنهادی تا ۴۰ ولت (حداکثر مطلق ۴۱ ولت).' },
+      tip:{ en:'Tip: When driving an inductive transformer primary directly, always include fast clamp/flyback diodes.',
+            fa:'نکته طراحی: در صورت درایو مستقیم سیم‌پیچ ترانسفورماتور، حتماً از دیود هرزگرد سریع (Fast Recovery) استفاده کنید.' } },
+    { num:12, name:'VCC', group:'pwr', io:'—', spec:'7 V – 40 V rec (41 V abs max)',
+      short:{ en:'Positive Power Supply Input', fa:'ورودی تغذیه مثبت (VCC)' },
+      desc:{ en:'Supplies power to the internal 5V preregulator and output logic. Below ~7V, internal UVLO holds REF at 0V for deterministic startup.',
+             fa:'تغذیه اصلی رگولاتور ۵ ولت داخلی و مدار منطقی. زیر ۷ ولت، مدار قفل افت ولتاژ (UVLO) خروجی را برای راه‌اندازی ایمن غیرفعال نگه می‌دارد.' },
+      tip:{ en:'Tip: Always place a 0.1 µF ceramic + 10 µF electrolytic bypass capacitor right next to Pin 12 and Pin 7.',
+            fa:'نکته طراحی: حتماً یک خازن سرامیکی ۱۰۰ نانوفاراد و یک الکترولیتی ۱۰ میکروفاراد نزدیک پایه‌های ۱۲ و ۷ قرار دهید.' } },
+    { num:13, name:'OUTPUT CTRL', group:'ctrl', io:'I', spec:'GND = Single-Ended | VREF = Push-Pull',
+      short:{ en:'Output Mode Control (Single-Ended vs Push-Pull)', fa:'کنترل مد خروجی (تک‌انتهایی یا پوش‌پول)' },
+      desc:{ en:'Connect to GND for Single-Ended / Parallel operation (f_out = f_osc, up to ~96% duty). Connect to Pin 14 (VREF) for Push-Pull operation (f_out = f_osc/2, max ~48% duty each, double-pulse protected).',
+             fa:'اتصال به GND حالت تک‌انتهایی/موازی (فرکانس برابر با نوسان‌ساز، دیوتی تا ۹۶٪) و اتصال به پایه ۱۴ (VREF) حالت پوش‌پول (فرکانس نصف، حداکثر دیوتی ۴۸٪ برای هر کانال و محافظت‌شده در برابر پالس دوبل) را فعال می‌کند.' },
+      tip:{ en:'Tip: Never leave Pin 13 floating — always tie it firmly to either GND or Pin 14 (REF).',
+            fa:'نکته مهم: پایه ۱۳ را هرگز شناور (Floating) رها نکنید؛ حتماً آن را مستقیم به GND یا پایه ۱۴ وصل کنید.' } },
+    { num:14, name:'REF', group:'pwr', io:'O', spec:'5.0 V ±5% (4.75–5.25 V), 10 mA max',
+      short:{ en:'Internal 5V Precision Reference Output', fa:'خروجی رگولاتور مرجع ۵ ولت داخلی' },
+      desc:{ en:'Band-gap 5.0V regulated output powering internal logic and supplying up to 10 mA for external voltage dividers, DTC/Soft-Start, and OUTPUT CTRL.',
+             fa:'خروجی رگولاتور ۵ ولت پایدار داخلی (بندگپ) که تا ۱۰ میلی‌آمپر جریان برای تقسیم‌کننده‌های ولتاژ، سافت‌استارت و پایه ۱۳ تأمین می‌کند.' },
+      tip:{ en:'Tip: Decouple Pin 14 with a 0.1 µF ceramic capacitor to GND for a rock-solid reference.',
+            fa:'نکته طراحی: یک خازن ۱۰۰ نانوفاراد از پایه ۱۴ به زمین ببندید تا ولتاژ مرجع کاملاً بدون نویز بماند.' } },
+    { num:15, name:'2IN-', group:'ea', io:'I', spec:'–0.3 V to VCC – 2 V',
+      short:{ en:'Error Amplifier 2 Inverting Input', fa:'ورودی معکوس‌کننده تقویت‌کننده خطای ۲' },
+      desc:{ en:'Second independent error amplifier inverting input — commonly used as the over-current protection / current-limiting reference threshold.',
+             fa:'ورودی معکوس‌کننده تقویت‌کننده خطای دوم — معمولاً به‌عنوان مرجع آستانه در مدار محدودکننده جریان (Current Limit) استفاده می‌شود.' },
+      tip:{ en:'Tip: If Error Amp 2 is unused, connect Pin 15 (2IN-) to Pin 14 (VREF) and Pin 16 (2IN+) to GND to safely disable it.',
+            fa:'نکته طلایی: اگر از EA2 استفاده نمی‌کنید، پایه ۱۵ را به پایه ۱۴ (VREF) و پایه ۱۶ را به زمین وصل کنید تا خروجی آن تداخلی ایجاد نکند.' } },
+    { num:16, name:'2IN+', group:'ea', io:'I', spec:'–0.3 V to VCC – 2 V',
+      short:{ en:'Error Amplifier 2 Non-Inverting Input', fa:'ورودی غیرمعکوس‌کننده تقویت‌کننده خطای ۲' },
+      desc:{ en:'Second error amplifier non-inverting input — commonly senses voltage across a low-side current-shunt resistor.',
+             fa:'ورودی غیرمعکوس‌کننده تقویت‌کننده خطای دوم — معمولاً افت ولتاژ روی مقاومت شنت را برای تشخیص اضافه جریان اندازه می‌گیرد.' },
+      tip:{ en:'Tip: Because common-mode input reaches down to –0.3V, EA2 can sense ground-referenced shunt resistors directly!',
+            fa:'نکته طراحی: از آنجا که محدوده ورودی تا ۰.۳- ولت می‌رسد، EA2 می‌تواند مستقیماً ولتاژ مقاومت شنت متصل به زمین را بخواند.' } }
+  ];
+
+  /* ==================== DATASHEET TABLES (TI SLVS074J) ==================== */
+  const DS_DATA = {
+    abs: {
+      cols: { en:['Parameter','Symbol','Min','Max','Unit'], fa:['پارامتر','نماد','حداقل','حداکثر','واحد'] },
+      rows: [
+        ['Supply voltage','VCC','—','41','V'],
+        ['Amplifier input voltage','VI','—','VCC + 0.3','V'],
+        ['Collector output voltage','VO','—','41','V'],
+        ['Collector output current (each)','IO','—','250','mA'],
+        ['Junction temperature','TJ','—','150','°C'],
+        ['Storage temperature range','Tstg','–65','150','°C'],
+        ['Lead temperature (1.6mm, 10s)','—','—','260','°C']
+      ]
+    },
+    rec: {
+      cols: { en:['Parameter','Symbol','Min','Max','Unit'], fa:['پارامتر','نماد','حداقل','حداکثر','واحد'] },
+      rows: [
+        ['Supply voltage','VCC','7','40','V'],
+        ['Amplifier input voltage','VI','–0.3','VCC – 2','V'],
+        ['Collector output voltage','VO','—','40','V'],
+        ['Collector output current (each)','IO','—','200','mA'],
+        ['Current into feedback terminal','IFB','—','0.3','mA'],
+        ['Oscillator frequency','fOSC','1','300','kHz'],
+        ['Timing capacitor','CT','0.47','10,000','nF'],
+        ['Timing resistor','RT','1.8','500','kΩ'],
+        ['Operating free-air temp (TL494C)','TA','0','70','°C'],
+        ['Operating free-air temp (TL494I)','TA','–40','85','°C']
+      ]
+    },
+    elec: {
+      cols: { en:['Section / Parameter','Test Conditions','Min','Typ','Max','Unit'], fa:['بخش / پارامتر','شرایط تست','حداقل','نمونه','حداکثر','واحد'] },
+      rows: [
+        ['REF: Output voltage','IO = 1 mA','4.75','5.0','5.25','V'],
+        ['REF: Input regulation','VCC = 7 to 40 V','—','2','25','mV'],
+        ['REF: Output regulation','IO = 1 to 10 mA','—','6','15','mV'],
+        ['REF: Short-circuit current','REF = 0 V (≤ 1s)','—','35','—','mA'],
+        ['OSC: Frequency','CT = 0.01 µF, RT = 12 kΩ','—','10','—','kHz'],
+        ['OSC: Freq change w/ voltage','VCC = 7 to 40 V','—','1','—','Hz/kHz'],
+        ['EA: Input offset voltage','V(FB) = 2.5 V','—','2','10','mV'],
+        ['EA: Input bias current','V(FB) = 2.5 V','—','0.2','1','µA'],
+        ['EA: Open-loop voltage gain','RL = 2 kΩ, VO = 0.5–3.5V','70','95','—','dB'],
+        ['EA: Unity-gain bandwidth','VO = 0.5–3.5 V','—','800','—','kHz'],
+        ['EA: CMRR','ΔVO = 40 V','65','100','—','dB'],
+        ['OUT: V_CE(sat) Common-Emitter','VE = 0, IC = 200 mA','—','0.5','1.3','V'],
+        ['OUT: V_CE(sat) Emitter-Follower','VC = 15 V, IE = –200 mA','—','1.65','2.5','V'],
+        ['OUT: Off-state leakage','VCE = 40 V','—','4','100','µA'],
+        ['DTC: Zero-duty threshold','V(DTC)','—','2.5','3.3','V'],
+        ['DTC: Max duty cycle (each out)','V(DTC) = 0 V (Push-Pull)','45','~48','—','%'],
+        ['PWM: Zero-duty FB threshold','V(FEEDBACK)','—','3.4','4.5','V'],
+        ['TOTAL: Standby supply current','VCC = 15 V, RT = VREF','—','1.62','10','mA']
+      ]
+    },
+    therm: {
+      cols: { en:['Package','Pins','Size (mm)','R_θJA (°C/W)','R_θJC(top)','P_max @ 25°C'], fa:['پکیج','پایه','ابعاد (mm)','R_θJA (°C/W)','R_θJC(top)','حداکثر توان در ۲۵°C'] },
+      rows: [
+        ['N (PDIP-16)','16','19.30 × 6.35','73.8','52.9 °C/W','1.69 W'],
+        ['D (SOIC-16)','16','9.90 × 3.91','88.0','51.4 °C/W','1.42 W'],
+        ['NS (SOP-16)','16','10.30 × 5.30','95.3','56.8 °C/W','1.31 W'],
+        ['PW (TSSOP-16)','16','5.00 × 4.40','114.0','53.2 °C/W','1.10 W']
+      ]
+    }
+  };
+
+  /* ==================== LEARNING GUIDE CONTENT ==================== */
+  const GUIDES = [
+    {
+      title: { en:'1. Push-Pull vs. Single-Ended Operation (Pin 13)', fa:'۱. تفاوت حالت پوش‌پول (Push-Pull) و تک‌انتهایی (Single-Ended)' },
+      body: {
+        en:'Pin 13 (OUTPUT CTRL) selects how the internal Pulse-Steering Flip-Flop routes PWM pulses. When tied to VREF (Pin 14), Q1 and Q2 alternate 180° out of phase—ideal for Push-Pull, Half-Bridge, and Full-Bridge converters (ATX PSUs, inverters). Each output runs at f_osc / 2 with max ~48% duty cycle, preventing shoot-through. When tied to GND, Q1 and Q2 fire simultaneously at f_osc with up to ~96% duty—ideal for Buck, Boost, or Flyback converters.',
+        fa:'پایه ۱۳ (OUTPUT CTRL) تعیین می‌کند فلیپ‌فلاپ داخلی چطور پالس‌های PWM را توزیع کند. با اتصال به VREF (پایه ۱۴)، ترانزیستورهای Q1 و Q2 به‌صورت متناوب با اختلاف فاز ۱۸۰ درجه کار می‌کنند؛ این حالت برای توپولوژی‌های پوش‌پول، نیم‌پل و تمام‌پل (مثل پاور کامپیوتر و اینورتر) ایده‌آل است و فرکانس هر خروجی نصف نوسان‌ساز (حداکثر دیوتی ۴۸٪) خواهد بود تا هر دو ترانزیستور هم‌زمان روشن نشوند. با اتصال پایه ۱۳ به GND، هر دو خروجی هم‌زمان با فرکانس برابر نوسان‌ساز و تا ۹۶٪ دیوتی کار می‌کنند که برای مبدل‌های باک، بوست و فلای‌ بک عالی است.'
+      }
+    },
+    {
+      title: { en:'2. Common-Emitter vs. Emitter-Follower Output Wiring', fa:'۲. تفاوت سیم‌بندی امیتر مشترک و امیتر فالوور در خروجی‌ها' },
+      body: {
+        en:'Because Q1 and Q2 are uncommitted NPN transistors, you can wire them two ways: (1) Common-Emitter (E1/E2 to GND, load/pull-up on C1/C2) gives lower saturation voltage (0.5V typ vs 1.65V typ) and inverted logic—best for driving PNP transistors or gate-drive transformers. (2) Emitter-Follower (C1/C2 to VCC, pull-down resistor on E1/E2) gives non-inverted positive pulses directly to drive N-channel MOSFETs (add a fast turn-off PNP or totem-pole for high frequency).',
+        fa:'از آنجا که کلکتور و امیتر Q1 و Q2 آزاد هستند، دو روش اتصال دارید: (۱) امیتر مشترک (E1/E2 به زمین و بار روی کلکتور): افت ولتاژ اشباع بسیار کمتر (۰.۵ ولت در برابر ۱.۶۵ ولت) و گرمای کمتر دارد؛ عالی برای درایو ترانزیستورهای PNP یا ترانس درایور گیت. (۲) امیتر فالوور (C1/C2 به VCC و مقاومت پول‌داون روی امیتر): پالس مثبت مستقیم برای درایو ماسفت کانال N می‌دهد (در فرکانس‌های بالا حتماً مدار تخلیه سریع گیت اضافه کنید).'
+      }
+    },
+    {
+      title: { en:'3. How to Safely Disable an Unused Error Amplifier', fa:'۳. روش صحیح غیرفعال کردن تقویت‌کننده خطای بلااستفاده' },
+      body: {
+        en:'Both Error Amplifiers share Pin 3 (FEEDBACK) via internal OR diodes. If you leave an unused amplifier floating, noise can pull Pin 3 high and randomly kill your PWM output! To disable EA2 cleanly, tie 2IN+ (Pin 16) to GND and 2IN- (Pin 15) to VREF (Pin 14). That forces EA2 output low so its internal diode stays reverse-biased and never interferes with EA1.',
+        fa:'هر دو تقویت‌کننده خطا از طریق دیود داخلی به پایه ۳ متصل‌اند. اگر یکی از آن‌ها را شناور رها کنید، نویز باعث بالا رفتن ولتاژ پایه ۳ و قطع تصادفی PWM می‌شود! برای غیرفعال کردن ایمن EA2، پایه ۱۶ (2IN+) را به GND و پایه ۱۵ (2IN-) را به VREF (پایه ۱۴) وصل کنید تا خروجی آن همواره صفر بماند و هیچ تداخلی با EA1 نداشته باشد.'
+      }
+    },
+    {
+      title: { en:'4. Soft-Start & Practical Design Checklist', fa:'۴. راه‌اندازی نرم (Soft-Start) و چک‌لیست طراحی عملی' },
+      body: {
+        en:'Connect a capacitor (e.g., 4.7 µF–22 µF) from Pin 14 (5V REF) to Pin 4 (DTC) and a resistor (e.g., 10 kΩ–47 kΩ) from Pin 4 to GND. At power-up, the uncharged capacitor holds Pin 4 near 5V (0% duty cycle); as it charges, V_DTC smoothly decays toward 0V, gradually widening the PWM pulses and preventing inrush current spikes. Always decouple VCC (Pin 12) and REF (Pin 14) with 100 nF ceramic capacitors close to Pin 7 (GND).',
+        fa:'یک خازن (مثلاً ۴.۷ تا ۲۲ میکروفاراد) بین پایه ۱۴ (VREF) و پایه ۴ (DTC) و یک مقاومت (۱۰ تا ۴۷ کیلو اهم) از پایه ۴ به زمین ببندید. در لحظه روشن شدن، خازن خالی است و ولتاژ پایه ۴ نزدیک ۵ ولت می‌ماند (دیوتی صفر)؛ با شارژ شدن تدریجی خازن، ولتاژ پایه ۴ به سمت صفر افت کرده و پهنای پالس به‌نرمی باز می‌شود که از جریان هجومی جلوگیری می‌کند. همیشه خازن‌های دکوپلاژ ۱۰۰ نانوفاراد نزدیک پایه‌های ۱۲ و ۱۴ نصب کنید.'
+      }
+    }
+  ];
+
+  /* ==================== APP STATE ==================== */
+  const state = {
+    lang: 'en',
+    view: 'circuits',
+    preset: 'ti_buck',
+    selectedComp: null,
+    cir: { ...PRESETS.ti_buck.defaults },
+    calcTab: 'osc',
+    oscDir: 'fwd',
+    // Individual chart probes
+    ch1Ct: 10,
+    ch1LogRt: Math.log10(12),
+    ch2Dtc: 0.50,
+    ch3Ta: 40,
+    ch4Ic: 150,
+    ch5LogF: 4.0,
+    // Pinout & Datasheet
+    pinGroup: 'all',
+    selectedPin: 1,
+    dsTab: 'abs',
+    dsSearch: ''
+  };
+
+  try {
+    const savedLang = localStorage.getItem('tl494_lang');
+    if (savedLang === 'en' || savedLang === 'fa') state.lang = savedLang;
+  } catch (e) {}
+
+  /* ==================== HELPERS ==================== */
+  const E24 = [1.0,1.1,1.2,1.3,1.5,1.6,1.8,2.0,2.2,2.4,2.7,3.0,3.3,3.6,3.9,4.3,4.7,5.1,5.6,6.2,6.8,7.5,8.2,9.1];
+  function nearestE24(valK) {
+    if (!isFinite(valK) || valK <= 0) return '—';
+    const exp = Math.floor(Math.log10(valK));
+    const norm = valK / Math.pow(10, exp);
+    let best = E24[0], bestDiff = Infinity;
+    for (const v of E24) {
+      const d = Math.abs(v - norm);
+      if (d < bestDiff) { bestDiff = d; best = v; }
+    }
+    const res = best * Math.pow(10, exp);
+    return res >= 1000 ? (res / 1000).toFixed(2) + ' MΩ' : (res >= 100 ? res.toFixed(0) : res.toFixed(1)) + ' kΩ';
+  }
+
+  function fmtFreq(khz) {
+    if (!isFinite(khz) || khz <= 0) return '0 Hz';
+    if (khz < 1) return (khz * 1000).toFixed(0) + ' Hz';
+    if (khz >= 100) return khz.toFixed(1) + ' kHz';
+    return khz.toFixed(2) + ' kHz';
+  }
+
+  function fmtTimeUs(us) {
+    if (!isFinite(us) || us <= 0) return '0 µs';
+    if (us >= 1000) return (us / 1000).toFixed(2) + ' ms';
+    return us.toFixed(2) + ' µs';
+  }
+
+  /* ==================== TAB 1: PRE-BUILT CIRCUITS ==================== */
+  function loadPreset(key) {
+    state.preset = key;
+    state.selectedComp = null;
+    state.cir = { ...PRESETS[key].defaults };
+    document.querySelectorAll('#circuit-presets .pill').forEach(p => p.classList.toggle('active', p.getAttribute('data-preset') === key));
+    syncCircuitInputs();
+    updateCircuitCalc();
+  }
+
+  function syncCircuitInputs() {
+    const c = state.cir;
+    document.getElementById('p-vin').value = c.vin;
+    document.getElementById('p-rt').value = c.rt;
+    document.getElementById('p-ct').value = c.ct;
+    document.getElementById('p-vdtc').value = c.vdtc;
+    document.getElementById('p-rtop').value = c.rtop;
+    document.getElementById('p-rbot').value = c.rbot;
+    document.getElementById('p-vref').value = c.vref;
+    document.getElementById('p-rshunt').value = c.rshunt;
+    document.getElementById('p-vsense').value = c.vsense;
+    document.getElementById('p-lval').value = c.lval;
+    document.getElementById('p-iload').value = c.iload;
+    document.getElementById('p-mode').value = c.mode;
+  }
+
+  function highlightField(fieldId) {
+    state.selectedComp = fieldId;
+    document.querySelectorAll('#view-circuits .field').forEach(f => f.classList.remove('hl'));
+    if (fieldId) {
+      const el = document.getElementById('fld-' + fieldId);
+      if (el) {
+        el.classList.add('hl');
+        const inp = el.querySelector('input, select');
+        if (inp) inp.focus();
+      }
+    }
+    renderCircuitSvg();
+  }
+
+  function computeCircuit() {
+    const p = PRESETS[state.preset];
+    const c = state.cir;
+    const isFa = state.lang === 'fa';
+
+    const fOscK = 1000 / Math.max(0.01, c.rt * c.ct);
+    const fOutK = c.mode === 'pushpull' ? fOscK / 2 : fOscK;
+    const tOutUs = 1000 / fOutK;
+
+    const deadPct = Math.min(100, 3.7 + (Math.min(3.3, Math.max(0, c.vdtc)) / 3.3) * 96.3);
+    const maxDutyTotal = Math.max(0, 100 - deadPct);
+    const maxDutyEach = c.mode === 'pushpull' ? maxDutyTotal / 2 : maxDutyTotal;
+
+    const iLimit = c.vsense / Math.max(0.0005, c.rshunt);
+    const pShunt = Math.min(c.iload, iLimit) * Math.min(c.iload, iLimit) * c.rshunt;
+
+    let vOut = 0, opDuty = 0, extraSub = '', pOut = 0, alerts = [];
+
+    if (p.topo === 'buck') {
+      const vReg = c.vref * (1 + c.rtop / Math.max(0.01, c.rbot));
+      const vMaxPossible = c.vin * (maxDutyTotal / 100);
+      vOut = Math.min(vReg, vMaxPossible);
+      opDuty = Math.min(maxDutyEach, (vOut / Math.max(0.1, c.vin)) * 100);
+      const dFrac = opDuty / 100;
+      const dIL = ((c.vin - vOut) * dFrac) / (Math.max(0.1, c.lval) * 1e-6 * fOutK * 1e3);
+      pOut = vOut * c.iload;
+      extraSub = 'ΔI_L = ' + dIL.toFixed(2) + ' A | P_sh = ' + pShunt.toFixed(2) + ' W';
+      if (vReg > vMaxPossible + 0.1) {
+        alerts.push(isFa
+          ? `ولتاژ هدف (${vReg.toFixed(1)}V) از حداکثر ممکن با V_in و DTC فعلی (${vMaxPossible.toFixed(1)}V) بیشتر است.`
+          : `Target regulated V_out (${vReg.toFixed(1)}V) exceeds max achievable with current V_in & DTC (${vMaxPossible.toFixed(1)}V).`);
+      }
+    } else if (p.topo === 'pushpull') {
+      const vReg = c.vref * (1 + c.rtop / Math.max(0.01, c.rbot));
+      const vSecPeak = c.vin * c.lval;
+      const vMaxPossible = vSecPeak * (maxDutyTotal / 100);
+      vOut = Math.min(vReg, vMaxPossible);
+      opDuty = Math.min(maxDutyEach, (vOut / Math.max(0.1, vSecPeak)) * 50);
+      pOut = vOut * c.iload;
+      extraSub = 'V_sec(pk) = ' + vSecPeak.toFixed(0) + ' V | P_sh = ' + pShunt.toFixed(2) + ' W';
+      if (c.mode !== 'pushpull') {
+        alerts.push(isFa ? 'برای اینورتر پوش‌پول، پایه ۱۳ باید روی Push-Pull (VREF) باشد!' : 'Push-Pull inverter requires Pin 13 set to Push-Pull (VREF)!');
+      }
+      if (vReg > vMaxPossible + 1) {
+        alerts.push(isFa
+          ? `نسبت دور ترانس (${c.lval}) برای رسیدن به ${vReg.toFixed(0)}V کافی نیست (حداکثر ${vMaxPossible.toFixed(0)}V).`
+          : `Turns ratio (${c.lval}) cannot reach ${vReg.toFixed(0)}V (max ${vMaxPossible.toFixed(0)}V).`);
+      }
+    } else if (p.topo === 'halfbridge') {
+      const vReg = c.vref * (1 + c.rtop / Math.max(0.01, c.rbot));
+      const vPri = c.vin / 2;
+      const vSecPeak = vPri / Math.max(0.1, c.lval);
+      const vMaxPossible = vSecPeak * (maxDutyTotal / 100);
+      vOut = Math.min(vReg, vMaxPossible);
+      opDuty = Math.min(maxDutyEach, (vOut / Math.max(0.1, vSecPeak)) * 50);
+      pOut = vOut * c.iload;
+      extraSub = 'V_pri = ' + vPri.toFixed(0) + 'V | V_sec = ' + vSecPeak.toFixed(1) + 'V';
+      if (c.mode !== 'pushpull') {
+        alerts.push(isFa ? 'توپولوژی نیم‌پل (Half-Bridge) حتماً باید در مد Push-Pull کار کند!' : 'Half-Bridge topology must operate in Push-Pull mode!');
+      }
+    } else {
+      opDuty = maxDutyEach;
+      const effDuty = c.mode === 'pushpull' ? opDuty * 2 : opDuty;
+      vOut = c.vin * (effDuty / 100);
+      const iCalc = vOut / Math.max(0.1, c.lval);
+      pOut = vOut * iCalc;
+      extraSub = 'I_avg = ' + iCalc.toFixed(2) + ' A | R_load = ' + c.lval + ' Ω';
+    }
+
+    if (c.rt < 1.8 || c.rt > 500) alerts.push(isFa ? 'R_T خارج از بازه پیشنهادی دیتاشیت (1.8–500 kΩ) است.' : 'R_T outside TI spec (1.8–500 kΩ).');
+    if (c.ct < 0.47 || c.ct > 10000) alerts.push(isFa ? 'C_T خارج از بازه پیشنهادی (0.47–10000 nF) است.' : 'C_T outside TI spec (0.47–10000 nF).');
+    if (fOscK < 1 || fOscK > 300) alerts.push(isFa ? 'فرکانس نوسان‌ساز خارج از بازه ۱ تا ۳۰۰ kHz است.' : 'f_osc outside TI recommended 1–300 kHz range.');
+    if (c.iload > iLimit) alerts.push(isFa ? `جریان بار (${c.iload}A) از آستانه محدودکننده جریان (${iLimit.toFixed(1)}A) بیشتر است — EA2 وارد مدار می‌شود!` : `Load current (${c.iload}A) exceeds EA2 limit (${iLimit.toFixed(1)}A) — current limiting active!`);
+
+    const tOnUs = (opDuty / 100) * tOutUs;
+    const dtUs = (deadPct / 100) * (1000 / fOscK);
+
+    return { fOscK, fOutK, tOutUs, deadPct, dtUs, maxDutyEach, opDuty, tOnUs, vOut, pOut, iLimit, pShunt, extraSub, alerts };
+  }
+
+  function updateCircuitCalc() {
+    const p = PRESETS[state.preset];
+    const c = state.cir;
+    const m = computeCircuit();
+    const isFa = state.lang === 'fa';
+
+    document.getElementById('cir-title').textContent = p.title[state.lang];
+    document.getElementById('cir-desc').textContent = p.desc[state.lang];
+    document.getElementById('lbl-p-lval').textContent = p.lLabel[state.lang];
+    document.getElementById('cir-mode-badge').textContent = c.mode === 'pushpull'
+      ? (isFa ? 'پوش‌پول (پایه ۱۳ = VREF)' : 'Push-Pull (Pin 13 = VREF)')
+      : (isFa ? 'تک‌انتهایی (پایه ۱۳ = GND)' : 'Single-Ended (Pin 13 = GND)');
+
+    document.getElementById('ck-fout').textContent = fmtFreq(m.fOutK);
+    document.getElementById('ck-fosc').textContent = 'f_osc = ' + fmtFreq(m.fOscK) + ' | T = ' + fmtTimeUs(m.tOutUs);
+    document.getElementById('ck-vout').textContent = m.vOut.toFixed(2) + ' V';
+    document.getElementById('ck-pout').textContent = 'P_out = ' + m.pOut.toFixed(1) + ' W';
+    document.getElementById('ck-duty').textContent = m.opDuty.toFixed(1) + '%';
+    document.getElementById('ck-dt').textContent = 't_on = ' + fmtTimeUs(m.tOnUs) + ' | DT = ' + m.deadPct.toFixed(1) + '%';
+    document.getElementById('ck-ilim').textContent = m.iLimit.toFixed(1) + ' A';
+    document.getElementById('ck-extra-sub').textContent = m.extraSub;
+
+    const alertBox = document.getElementById('cir-alert');
+    if (m.alerts.length) {
+      alertBox.className = 'alert-box warn';
+      alertBox.textContent = '⚠ ' + m.alerts.join(' • ');
+    } else {
+      alertBox.className = 'alert-box ok';
+      alertBox.textContent = isFa
+        ? '✓ مدار در شرایط پایدار و مطابق با محدوده کاری دیتاشیت TI SLVS074J قرار دارد.'
+        : '✓ Circuit operating point is stable and within Texas Instruments SLVS074J specifications.';
+    }
+
+    renderCircuitSvg(m);
+  }
+
+  let schViewMode = 'cad';
+  function setSchView(mode) {
+    schViewMode = mode;
+    document.getElementById('btn-sch-cad').classList.toggle('active', mode === 'cad');
+    document.getElementById('btn-sch-ref').classList.toggle('active', mode === 'ref');
+    document.getElementById('schCadWrap').style.display = mode === 'cad' ? 'block' : 'none';
+    document.getElementById('schRefWrap').classList.toggle('active', mode === 'ref');
+  }
+  document.getElementById('btn-sch-cad').addEventListener('click', () => setSchView('cad'));
+  document.getElementById('btn-sch-ref').addEventListener('click', () => setSchView('ref'));
+
+  function renderCircuitSvg(metricsObj) {
+    const m = metricsObj || computeCircuit();
+    const p = PRESETS[state.preset];
+    const c = state.cir;
+    const svg = document.getElementById('circuitSvg');
+    const sel = id => state.selectedComp === id ? 'selected' : '';
+    const mono = "'JetBrains Mono', monospace";
+    const sans = "'Inter', sans-serif";
+
+    // Sync Reference Schematic Image tab
+    const refImg = document.getElementById('refSchImg');
+    const refCap = document.getElementById('refSchCap');
+    if (refImg && p.refImg) {
+      if (refImg.getAttribute('src') !== p.refImg) refImg.setAttribute('src', p.refImg);
+      refCap.innerHTML = `${p.refLabel} — <a href="${p.refSource}" target="_blank" rel="noopener">Open Original Source</a> · <a href="https://www.ti.com/lit/gpn/TL494" target="_blank" rel="noopener">TI SLVS074J Datasheet</a>`;
+    }
+
+    // ---- Real Electronic Symbol Primitives (IEEE / KiCad Style) ----
+    const wire = (d, col='#4ADE80', w=1.6) => `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const dot = (x, y, col='#4ADE80') => `<circle cx="${x}" cy="${y}" r="3" fill="${col}"/>`;
+    const gnd = (x, y) => `<g stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round">
+      <line x1="${x}" y1="${y}" x2="${x}" y2="${y+10}"/>
+      <line x1="${x-10}" y1="${y+10}" x2="${x+10}" y2="${y+10}"/>
+      <line x1="${x-6}" y1="${y+15}" x2="${x+6}" y2="${y+15}"/>
+      <line x1="${x-2.5}" y1="${y+20}" x2="${x+2.5}" y2="${y+20}"/>
+    </g>`;
+    const vccSym = (x, y, lbl, col='#FF5252') => `<g>
+      <line x1="${x}" y1="${y}" x2="${x}" y2="${y-12}" stroke="${col}" stroke-width="1.8"/>
+      <path d="M${x-7} ${y-12} L${x} ${y-20} L${x+7} ${y-12}" fill="none" stroke="${col}" stroke-width="1.8"/>
+      <text x="${x}" y="${y-24}" fill="${col}" font-size="10.5" font-weight="700" text-anchor="middle" font-family="${mono}">${lbl}</text>
+    </g>`;
+    const resV = (x, y, lbl, val, compId) => `<g class="comp-node ${sel(compId)}" data-comp="${compId}">
+      <rect class="hit" x="${x-24}" y="${y-4}" width="66" height="48" rx="6"/>
+      <path d="M${x} ${y} V${y+6} L${x-6} ${y+10} L${x+6} ${y+15} L${x-6} ${y+20} L${x+6} ${y+25} L${x-6} ${y+30} L${x} ${y+34} V${y+40}" fill="none" stroke="#F59E0B" stroke-width="1.8"/>
+      <text x="${x+10}" y="${y+17}" fill="#FBBF24" font-size="9.5" font-weight="700" font-family="${mono}">${lbl}</text>
+      <text x="${x+10}" y="${y+30}" fill="#F1F5F9" font-size="9.5" font-family="${mono}">${val}</text>
+    </g>`;
+    const resH = (x, y, lbl, val, compId) => `<g class="comp-node ${sel(compId)}" data-comp="${compId}">
+      <rect class="hit" x="${x-2}" y="${y-24}" width="54" height="42" rx="6"/>
+      <path d="M${x} ${y} H${x+6} L${x+10} ${y-6} L${x+16} ${y+6} L${x+22} ${y-6} L${x+28} ${y+6} L${x+34} ${y-6} L${x+38} ${y} H${x+46}" fill="none" stroke="#F59E0B" stroke-width="1.8"/>
+      <text x="${x+23}" y="${y-11}" fill="#FBBF24" font-size="9.5" font-weight="700" text-anchor="middle" font-family="${mono}">${lbl} ${val}</text>
+    </g>`;
+    const capV = (x, y, lbl, val, compId) => `<g class="comp-node ${sel(compId)}" data-comp="${compId}">
+      <rect class="hit" x="${x-24}" y="${y-2}" width="64" height="38" rx="6"/>
+      <line x1="${x}" y1="${y}" x2="${x}" y2="${y+12}" stroke="#38BDF8" stroke-width="1.8"/>
+      <line x1="${x-10}" y1="${y+12}" x2="${x+10}" y2="${y+12}" stroke="#38BDF8" stroke-width="2.2"/>
+      <line x1="${x-10}" y1="${y+19}" x2="${x+10}" y2="${y+19}" stroke="#38BDF8" stroke-width="2.2"/>
+      <line x1="${x}" y1="${y+19}" x2="${x}" y2="${y+32}" stroke="#38BDF8" stroke-width="1.8"/>
+      <text x="${x+13}" y="${y+14}" fill="#38BDF8" font-size="9.5" font-weight="700" font-family="${mono}">${lbl}</text>
+      <text x="${x+13}" y="${y+26}" fill="#F1F5F9" font-size="9.5" font-family="${mono}">${val}</text>
+    </g>`;
+    const indH = (x, y, lbl, val, compId) => `<g class="comp-node ${sel(compId)}" data-comp="${compId}">
+      <rect class="hit" x="${x-4}" y="${y-26}" width="76" height="42" rx="6"/>
+      <path d="M${x} ${y} H${x+6} A7 7 0 0 1 ${x+20} ${y} A7 7 0 0 1 ${x+34} ${y} A7 7 0 0 1 ${x+48} ${y} A7 7 0 0 1 ${x+62} ${y} H${x+68}" fill="none" stroke="#00E676" stroke-width="2.1"/>
+      <text x="${x+34}" y="${y-13}" fill="#00E676" font-size="10" font-weight="700" text-anchor="middle" font-family="${mono}">${lbl}: ${val}</text>
+    </g>`;
+    const schottkyV = (x, y, lbl) => `<g>
+      <line x1="${x}" y1="${y}" x2="${x}" y2="${y+10}" stroke="#38BDF8" stroke-width="1.8"/>
+      <polygon points="${x-9},${y+26} ${x+9},${y+26} ${x},${y+10}" fill="none" stroke="#38BDF8" stroke-width="1.8"/>
+      <path d="M${x-11} ${y+13} V${y+10} H${x+11} V${y+7}" fill="none" stroke="#38BDF8" stroke-width="1.8"/>
+      <line x1="${x}" y1="${y+26}" x2="${x}" y2="${y+38}" stroke="#38BDF8" stroke-width="1.8"/>
+      <text x="${x+14}" y="${y+22}" fill="#38BDF8" font-size="9" font-family="${mono}">${lbl}</text>
+    </g>`;
+    const pnpSwitch = (x, y, lbl) => `<g>
+      <circle cx="${x}" cy="${y}" r="18" fill="#0B1324" stroke="#E2E8F0" stroke-width="1.5"/>
+      <line x1="${x-12}" y1="${y+6}" x2="${x+12}" y2="${y+6}" stroke="#E2E8F0" stroke-width="2.2"/>
+      <line x1="${x}" y1="${y+6}" x2="${x}" y2="${y+22}" stroke="#E2E8F0" stroke-width="1.8"/>
+      <line x1="${x-6}" y1="${y+6}" x2="${x-16}" y2="${y-8}" stroke="#E2E8F0" stroke-width="1.8"/>
+      <line x1="${x+6}" y1="${y+6}" x2="${x+16}" y2="${y-8}" stroke="#E2E8F0" stroke-width="1.8"/>
+      <polygon points="${x-9},${y+2} ${x-13},${y-4} ${x-6},${y-4}" fill="#E2E8F0"/>
+      <text x="${x}" y="${y-22}" fill="#E2E8F0" font-size="9.5" font-weight="700" text-anchor="middle" font-family="${mono}">${lbl}</text>
+    </g>`;
+    const nmosSym = (x, y, lbl) => `<g>
+      <circle cx="${x}" cy="${y}" r="18" fill="#0B1324" stroke="#E2E8F0" stroke-width="1.4"/>
+      <line x1="${x-22}" y1="${y+6}" x2="${x-7}" y2="${y+6}" stroke="#E2E8F0" stroke-width="1.8"/>
+      <line x1="${x-7}" y1="${y-10}" x2="${x-7}" y2="${y+10}" stroke="#E2E8F0" stroke-width="2"/>
+      <line x1="${x-2}" y1="${y-11}" x2="${x-2}" y2="${y-4}" stroke="#E2E8F0" stroke-width="2"/>
+      <line x1="${x-2}" y1="${y-2}" x2="${x-2}" y2="${y+4}" stroke="#E2E8F0" stroke-width="2"/>
+      <line x1="${x-2}" y1="${y+6}" x2="${x-2}" y2="${y+12}" stroke="#E2E8F0" stroke-width="2"/>
+      <path d="M${x-2} ${y-8} H${x+10} V${y-22}" fill="none" stroke="#E2E8F0" stroke-width="1.8"/>
+      <path d="M${x-2} ${y+9} H${x+10} V${y+22}" fill="none" stroke="#E2E8F0" stroke-width="1.8"/>
+      <path d="M${x-2} ${y+1} H${x+10} V${y+9}" fill="none" stroke="#E2E8F0" stroke-width="1.4"/>
+      <polygon points="${x-1},${y+1} ${x+5},${y-2} ${x+5},${y+4}" fill="#00E676"/>
+      <text x="${x+22}" y="${y+3}" fill="#E2E8F0" font-size="9.5" font-weight="700" font-family="${mono}">${lbl}</text>
+    </g>`;
+
+    // ---- Authentic 16-Pin TL494 CAD IC Symbol (center x=220..410, y=55..315) ----
+    const icSymbol = `
+      <rect x="220" y="55" width="190" height="255" rx="4" fill="#0B1221" stroke="#EF4444" stroke-width="2"/>
+      <text x="315" y="47" fill="#00E5FF" font-size="12" font-weight="800" text-anchor="middle" font-family="${mono}">IC1: TL494CN</text>
+      <!-- Internal EA1 / EA2 / OSC mini-symbols -->
+      <polygon points="274,78 274,108 298,93" fill="none" stroke="#B388FF" stroke-width="1.3"/>
+      <polygon points="274,126 274,156 298,141" fill="none" stroke="#B388FF" stroke-width="1.3"/>
+      <rect x="275" y="218" width="38" height="34" rx="3" fill="none" stroke="#00E5FF" stroke-width="1.2"/>
+      <text x="294" y="239" fill="#00E5FF" font-size="9" text-anchor="middle" font-family="${mono}">OSC</text>
+      <!-- Internal Q1 & Q2 NPN symbols -->
+      <line x1="354" y1="168" x2="354" y2="188" stroke="#00E676" stroke-width="1.8"/>
+      <path d="M354 174 L368 164 H410 M354 182 L368 192 H410" fill="none" stroke="#00E676" stroke-width="1.4"/>
+      <line x1="354" y1="226" x2="354" y2="246" stroke="#00E676" stroke-width="1.8"/>
+      <path d="M354 232 L368 222 H410 M354 240 L368 250 H410" fill="none" stroke="#00E676" stroke-width="1.4"/>
+
+      <!-- Left Pins (1,2,16,15,3,4,5,6,7) -->
+      ${[
+        [82,'1','1IN+'], [104,'2','1IN-'], [130,'16','2IN+'], [152,'15','2IN-'],
+        [178,'3','COMP'], [204,'4','DTC'], [228,'5','CT'], [252,'6','RT'], [286,'7','GND']
+      ].map(([py,num,nm]) => `
+        <line x1="200" y1="${py}" x2="220" y2="${py}" stroke="#94A3B8" stroke-width="1.6"/>
+        <text x="214" y="${py-3}" fill="#94A3B8" font-size="8.5" text-anchor="end" font-family="${mono}">${num}</text>
+        <text x="225" y="${py+3}" fill="#E2E8F0" font-size="9" font-weight="600" font-family="${mono}">${nm}</text>
+      `).join('')}
+
+      <!-- Right Pins (12,14,13,8,9,11,10) -->
+      ${[
+        [82,'12','VCC'], [110,'14','VREF'], [136,'13','OUTC'],
+        [164,'8','C1'], [192,'9','E1'], [222,'11','C2'], [250,'10','E2']
+      ].map(([py,num,nm]) => `
+        <line x1="410" y1="${py}" x2="430" y2="${py}" stroke="#94A3B8" stroke-width="1.6"/>
+        <text x="416" y="${py-3}" fill="#94A3B8" font-size="8.5" font-family="${mono}">${num}</text>
+        <text x="405" y="${py+3}" fill="#E2E8F0" font-size="9" font-weight="600" text-anchor="end" font-family="${mono}">${nm}</text>
+      `).join('')}
+
+      <!-- Pin 13 clickable mode indicator -->
+      <g class="comp-node ${sel('mode')}" data-comp="mode">
+        <rect class="hit" x="412" y="124" width="66" height="22" rx="4"/>
+        <text x="434" y="139" fill="#00E5FF" font-size="8.5" font-weight="700" font-family="${mono}">${c.mode==='pushpull'?'→VREF':'→GND'}</text>
+      </g>
+    `;
+
+    // ---- Common Left-Side Timing & DTC Nets (CT on Pin 5, RT on Pin 6, DTC on Pin 4, GND on Pin 7) ----
+    const leftCommon = `
+      ${wire('M200 228 H145 V255', '#38BDF8')}
+      ${capV(145, 255, 'CT', c.ct + 'nF', 'ct')}
+      ${wire('M145 287 V345', '#94A3B8')}
+
+      ${wire('M200 252 H92 V265', '#F59E0B')}
+      ${resV(92, 265, 'RT', c.rt + 'kΩ', 'rt')}
+      ${wire('M92 305 V345', '#94A3B8')}
+
+      ${wire('M200 204 H42 V222', '#FFB300')}
+      ${resV(42, 222, 'DTC', c.vdtc.toFixed(2)+'V', 'vdtc')}
+      ${wire('M42 262 V345 H845', '#94A3B8')}
+
+      ${wire('M200 286 H185 V345', '#94A3B8')}
+      ${dot(185, 345, '#94A3B8')} ${dot(145, 345, '#94A3B8')} ${dot(92, 345, '#94A3B8')}
+      ${gnd(185, 345)}
+
+      <!-- EA1 Ref & EA2 Ref Labels -->
+      ${wire('M200 104 H145', '#B388FF')}
+      <g class="comp-node ${sel('vref')}" data-comp="vref">
+        <rect class="hit" x="72" y="92" width="74" height="22" rx="4"/>
+        <text x="142" y="107" fill="#B388FF" font-size="9" font-weight="700" text-anchor="end" font-family="${mono}">Vref=${c.vref}V</text>
+      </g>
+      ${wire('M200 152 H145', '#00E676')}
+      <g class="comp-node ${sel('vsense')}" data-comp="vsense">
+        <rect class="hit" x="62" y="140" width="84" height="22" rx="4"/>
+        <text x="142" y="155" fill="#00E676" font-size="9" font-weight="700" text-anchor="end" font-family="${mono}">Iref=${c.vsense}V</text>
+      </g>
+      <!-- RC Compensation on Pin 3 -> Pin 2 -->
+      ${wire('M200 178 H168 V104', '#64748B', 1.2)}
+      ${dot(168, 104, '#64748B')}
+      <text x="164" y="172" fill="#64748B" font-size="8" text-anchor="end" font-family="${mono}">RC comp</text>
+    `;
+
+    // ---- Topology-Specific Real Right-Side Power Stage ----
+    let rightStage = '';
+    if (p.topo === 'buck') {
+      rightStage = `
+        <!-- VCC & Input Rail -->
+        ${wire('M430 82 H485 V48 H578', '#FF5252', 1.8)}
+        <g class="comp-node ${sel('vin')}" data-comp="vin">
+          <rect class="hit" x="458" y="16" width="82" height="32" rx="5"/>
+          ${vccSym(485, 48, '+Vin ' + c.vin + 'V', '#FF5252')}
+        </g>
+        <!-- Pin 13 Mode wire -->
+        ${c.mode === 'pushpull' ? wire('M430 136 H452 V110 H430', '#00E5FF', 1.5) : wire('M430 136 H452 V345', '#94A3B8', 1.5)}
+        <!-- Q1+Q2 Common-Emitter driving High-Side PNP Pass Switch (TI SLVA001E) -->
+        ${wire('M430 164 H492 V222 H430', '#00E676')}
+        ${wire('M430 192 H466 V250 H430', '#94A3B8')}
+        ${wire('M466 250 V345', '#94A3B8')} ${dot(466, 345, '#94A3B8')}
+        ${wire('M492 192 H520 V110 H595 V78', '#00E676')}
+        ${resV(520, 118, 'Rb', '1kΩ', 'rt')}
+
+        <!-- High-Side PNP Switching Transistor Q_sw -->
+        ${pnpSwitch(595, 56, 'Q_sw (PNP)')}
+        ${wire('M611 48 H648', '#00E676', 2)}
+
+        <!-- Schottky Catch Diode D1 -->
+        ${dot(648, 48, '#00E676')}
+        ${wire('M648 48 V115', '#38BDF8')}
+        ${schottkyV(648, 115, 'D1 MBR')}
+        ${wire('M648 153 V345', '#94A3B8')} ${dot(648, 345, '#94A3B8')}
+
+        <!-- Output Inductor L1 -->
+        ${indH(648, 48, 'L1', c.lval + 'µH', 'lval')}
+        ${wire('M716 48 H825', '#00E676', 2.2)}
+
+        <!-- Output Filter Cap C_out -->
+        ${dot(742, 48, '#00E676')}
+        ${wire('M742 48 V115', '#38BDF8')}
+        ${capV(742, 115, 'Cout', '1000µF', 'ct')}
+        ${wire('M742 147 V345', '#94A3B8')} ${dot(742, 345, '#94A3B8')}
+
+        <!-- Voltage Feedback Divider R_top / R_bot -> Pin 1 (1IN+) -->
+        ${dot(795, 48, '#B388FF')}
+        ${wire('M795 48 V195', '#B388FF')}
+        ${resV(795, 195, 'Rtop', c.rtop+'k', 'rtop')}
+        ${wire('M795 235 V268', '#B388FF')}
+        ${dot(795, 252, '#B388FF')}
+        ${resV(795, 268, 'Rbot', c.rbot+'k', 'rbot')}
+        ${wire('M795 308 V345', '#94A3B8')} ${dot(795, 345, '#94A3B8')}
+        ${wire('M795 252 H560 V328 H155 V82 H200', '#B388FF', 1.3)}
+
+        <!-- Low-Side Shunt R_shunt -> Pin 16 (2IN+) -->
+        ${resH(680, 345, 'Rsh', c.rshunt+'Ω', 'rshunt')}
+        ${wire('M680 345 V368 H172 V130 H200', '#00E676', 1.2)}
+
+        <!-- Output Load Tag -->
+        <g class="comp-node ${sel('iload')}" data-comp="iload">
+          <rect class="hit" x="822" y="22" width="54" height="58" rx="6"/>
+          <circle cx="828" cy="48" r="4" fill="#00E676"/>
+          <text x="849" y="42" fill="#00E676" font-size="11" font-weight="800" text-anchor="middle" font-family="${mono}">${m.vOut.toFixed(1)}V</text>
+          <text x="849" y="58" fill="#CBD5E1" font-size="10" text-anchor="middle" font-family="${mono}">${c.iload}A</text>
+        </g>
+      `;
+    } else if (p.topo === 'pushpull') {
+      rightStage = `
+        <!-- VCC & Pin 13 -> VREF (Push-Pull) -->
+        ${wire('M430 82 H485 V48', '#FF5252', 1.8)}
+        <g class="comp-node ${sel('vin')}" data-comp="vin">
+          <rect class="hit" x="458" y="16" width="84" height="32" rx="5"/>
+          ${vccSym(485, 48, '+Vin ' + c.vin + 'V', '#FF5252')}
+        </g>
+        ${wire('M430 110 H454 V136 H430', '#00E5FF', 1.6)}
+        <!-- C1 & C2 to VCC (Emitter-Follower Gate Drive) -->
+        ${wire('M430 164 H485 V82', '#FF5252', 1.4)}
+        ${wire('M430 222 H485 V164', '#FF5252', 1.4)} ${dot(485, 164, '#FF5252')}
+
+        <!-- E1 -> Q1 Gate, E2 -> Q2 Gate with Pull-downs -->
+        ${wire('M430 192 H520 V114 H568', '#00E676', 1.8)}
+        ${wire('M430 250 H540 V254 H568', '#00E676', 1.8)}
+        ${resV(520, 128, 'R1', '10k', 'rt')}
+        ${wire('M520 168 V345', '#94A3B8')}
+
+        <!-- Power MOSFETs Q1 & Q2 (IRF3205 / IRF540N) -->
+        ${nmosSym(590, 108, 'Q1')}
+        ${nmosSym(590, 248, 'Q2')}
+        ${wire('M600 130 V172 H618 V345', '#94A3B8')}
+        ${wire('M600 270 V345', '#94A3B8')} ${dot(600, 345, '#94A3B8')}
+
+        <!-- Center-Tapped Push-Pull Transformer -->
+        <g class="comp-node ${sel('lval')}" data-comp="lval">
+          <rect class="hit" x="665" y="75" width="105" height="190" rx="8"/>
+          ${wire('M600 86 H685', '#00E676', 2)}
+          ${wire('M600 226 H685', '#00E676', 2)}
+          <!-- Primary coils -->
+          <path d="M685 86 V100 A9 9 0 0 1 685 118 A9 9 0 0 1 685 136 A9 9 0 0 1 685 154 H660" fill="none" stroke="#00E676" stroke-width="2"/>
+          <path d="M685 154 A9 9 0 0 1 685 172 A9 9 0 0 1 685 190 A9 9 0 0 1 685 208 V226" fill="none" stroke="#00E676" stroke-width="2"/>
+          ${vccSym(660, 154, '+Vin', '#FF5252')}
+          <!-- Iron Core -->
+          <line x1="704" y1="88" x2="704" y2="228" stroke="#94A3B8" stroke-width="2"/>
+          <line x1="710" y1="88" x2="710" y2="228" stroke="#94A3B8" stroke-width="2"/>
+          <!-- Secondary coil -->
+          <path d="M748 96 H726 V110 A9 9 0 0 0 726 128 A9 9 0 0 0 726 146 A9 9 0 0 0 726 164 A9 9 0 0 0 726 182 A9 9 0 0 0 726 200 V218 H748" fill="none" stroke="#38BDF8" stroke-width="2"/>
+          <text x="716" y="72" fill="#00E5FF" font-size="10" font-weight="700" text-anchor="middle" font-family="${mono}">T1 (1:${c.lval})</text>
+        </g>
+
+        <!-- Bridge Rectifier & Output -->
+        ${wire('M748 96 H805', '#38BDF8', 2)}
+        ${wire('M748 218 H805 V345', '#94A3B8', 1.6)}
+        ${schottkyV(776, 118, 'Bridge')}
+        <g class="comp-node ${sel('iload')}" data-comp="iload">
+          <rect class="hit" x="805" y="70" width="66" height="62" rx="6"/>
+          <circle cx="810" cy="96" r="4" fill="#00E676"/>
+          <text x="840" y="92" fill="#00E676" font-size="11" font-weight="800" text-anchor="middle" font-family="${mono}">${m.vOut.toFixed(0)}V</text>
+          <text x="840" y="109" fill="#CBD5E1" font-size="10" text-anchor="middle" font-family="${mono}">${c.iload}A</text>
+        </g>
+
+        <!-- Feedback Divider & Shunt -->
+        ${resH(650, 345, 'Rsh', c.rshunt+'Ω', 'rshunt')}
+        ${resV(820, 232, 'Rtop', c.rtop+'k', 'rtop')}
+        ${wire('M820 272 V290 H500 V328 H155 V82 H200', '#B388FF', 1.2)}
+      `;
+    } else if (p.topo === 'halfbridge') {
+      rightStage = `
+        <!-- Pin 13 -> VREF (Push-Pull) -->
+        ${wire('M430 110 H454 V136 H430', '#00E5FF', 1.6)}
+        ${wire('M430 82 H475 V48', '#FF5252', 1.8)}
+        ${vccSym(475, 48, '+12V AUX', '#FF5252')}
+        <!-- C1 & C2 driving Pulse Driver Transformer -->
+        ${wire('M430 164 H505 V115', '#00E676', 1.8)}
+        ${wire('M430 222 H505 V185', '#00E676', 1.8)}
+        ${wire('M430 192 H462 V250 H430', '#94A3B8')} ${wire('M462 250 V345', '#94A3B8')}
+
+        <!-- Half-Bridge Primary Bus (310V Split Caps) -->
+        <g class="comp-node ${sel('vin')}" data-comp="vin">
+          <rect class="hit" x="565" y="14" width="96" height="34" rx="5"/>
+          ${vccSym(612, 48, 'HV BUS ' + c.vin + 'V', '#FF5252')}
+        </g>
+        ${nmosSym(592, 95, 'Q_H')}
+        ${nmosSym(592, 225, 'Q_L')}
+        ${wire('M602 48 V73', '#FF5252', 1.8)}
+        ${wire('M602 117 V203', '#00E676', 1.8)}
+        ${wire('M602 247 V345', '#94A3B8', 1.8)}
+
+        <!-- Main Isolation Transformer -->
+        <g class="comp-node ${sel('lval')}" data-comp="lval">
+          <rect class="hit" x="668" y="85" width="102" height="175" rx="8"/>
+          ${wire('M602 155 H685', '#00E676', 2)} ${dot(602, 155, '#00E676')}
+          <path d="M685 110 A9 9 0 0 1 685 128 A9 9 0 0 1 685 146 A9 9 0 0 1 685 164 A9 9 0 0 1 685 182 V205 H650" fill="none" stroke="#00E676" stroke-width="2"/>
+          <line x1="704" y1="98" x2="704" y2="215" stroke="#94A3B8" stroke-width="2"/>
+          <line x1="710" y1="98" x2="710" y2="215" stroke="#94A3B8" stroke-width="2"/>
+          <path d="M750 112 H728 A8 8 0 0 0 728 128 A8 8 0 0 0 728 144 A8 8 0 0 0 728 160 A8 8 0 0 0 728 176 H750" fill="none" stroke="#38BDF8" stroke-width="2"/>
+          <text x="718" y="82" fill="#00E5FF" font-size="10" font-weight="700" text-anchor="middle" font-family="${mono}">TR1 (${c.lval}:1)</text>
+        </g>
+
+        <!-- Dual Schottky Output + Feedback -->
+        ${wire('M750 112 H812', '#38BDF8', 2)}
+        ${capV(782, 150, 'Cout', '2200µF', 'ct')}
+        ${wire('M782 112 V150', '#38BDF8')} ${wire('M782 182 V345', '#94A3B8')}
+        ${resV(822, 200, 'Rtop', c.rtop+'k', 'rtop')}
+        ${wire('M822 112 V200', '#B388FF')} ${wire('M822 240 V328 H155 V82 H200', '#B388FF', 1.2)}
+        ${resH(650, 345, 'Rsh', c.rshunt+'Ω', 'rshunt')}
+
+        <g class="comp-node ${sel('iload')}" data-comp="iload">
+          <rect class="hit" x="812" y="84" width="62" height="56" rx="6"/>
+          <circle cx="816" cy="112" r="4" fill="#00E676"/>
+          <text x="844" y="108" fill="#00E676" font-size="11" font-weight="800" text-anchor="middle" font-family="${mono}">${m.vOut.toFixed(1)}V</text>
+          <text x="844" y="124" fill="#CBD5E1" font-size="10" text-anchor="middle" font-family="${mono}">${c.iload}A</text>
+        </g>
+      `;
+    } else {
+      // Open-loop PWM DC Motor / LED Driver
+      rightStage = `
+        ${wire('M430 82 H485 V48 H700', '#FF5252', 1.8)}
+        <g class="comp-node ${sel('vin')}" data-comp="vin">
+          <rect class="hit" x="458" y="16" width="84" height="32" rx="5"/>
+          ${vccSym(485, 48, '+Vin ' + c.vin + 'V', '#FF5252')}
+        </g>
+        ${wire('M430 136 H454 V345', '#94A3B8', 1.5)}
+        ${wire('M430 164 H485 V82', '#FF5252', 1.4)}
+        ${wire('M430 222 H485 V164', '#FF5252', 1.4)}
+        ${wire('M430 192 H520 V250 H430', '#00E676', 1.8)}
+        ${wire('M520 220 H592', '#00E676', 1.8)}
+        ${resV(538, 232, 'Rpd', '10k', 'rt')}
+        ${wire('M538 272 V345', '#94A3B8')}
+
+        <!-- Low-Side Power MOSFET Q_drv -->
+        ${nmosSym(614, 214, 'Q_MOS')}
+        ${wire('M624 236 V345', '#94A3B8', 1.8)}
+        ${wire('M624 192 V135 H700', '#00E676', 2)}
+
+        <!-- Inductive Motor / LED Load + Flyback Diode -->
+        <g class="comp-node ${sel('lval')}" data-comp="lval">
+          <rect class="hit" x="674" y="64" width="84" height="66" rx="8"/>
+          <circle cx="700" cy="96" r="22" fill="#0C1F17" stroke="#00E676" stroke-width="2"/>
+          <text x="700" y="95" fill="#00E676" font-size="11" font-weight="800" text-anchor="middle" font-family="${mono}">M / LED</text>
+          <text x="700" y="109" fill="#F1F5F9" font-size="9" text-anchor="middle" font-family="${mono}">${c.lval} Ω</text>
+        </g>
+        ${wire('M700 48 V74', '#FF5252', 2)}
+        ${wire('M700 118 V135', '#00E676', 2)}
+        ${wire('M700 48 H768 V75', '#38BDF8', 1.6)}
+        ${schottkyV(768, 75, 'D_fly')}
+        ${wire('M768 113 V135 H700', '#38BDF8', 1.6)}
+
+        <g class="comp-node ${sel('iload')}" data-comp="iload">
+          <rect class="hit" x="795" y="165" width="76" height="64" rx="6"/>
+          <text x="833" y="186" fill="#38BDF8" font-size="9.5" font-weight="700" text-anchor="middle" font-family="${sans}">AVG OUT</text>
+          <text x="833" y="204" fill="#00E676" font-size="12" font-weight="800" text-anchor="middle" font-family="${mono}">${m.vOut.toFixed(1)}V</text>
+          <text x="833" y="220" fill="#FFB300" font-size="10" text-anchor="middle" font-family="${mono}">D=${m.opDuty.toFixed(0)}%</text>
+        </g>
+      `;
+    }
+
+    svg.innerHTML = leftCommon + icSymbol + rightStage;
+
+    svg.querySelectorAll('.comp-node').forEach(node => {
+      node.addEventListener('click', () => highlightField(node.getAttribute('data-comp')));
+    });
+  }
+
+  document.querySelectorAll('#circuit-presets .pill').forEach(btn => {
+    btn.addEventListener('click', () => loadPreset(btn.getAttribute('data-preset')));
+  });
+  document.getElementById('btn-cir-reset').addEventListener('click', () => loadPreset(state.preset));
+
+  [
+    ['p-vin','vin'], ['p-rt','rt'], ['p-ct','ct'], ['p-vdtc','vdtc'],
+    ['p-rtop','rtop'], ['p-rbot','rbot'], ['p-vref','vref'], ['p-rshunt','rshunt'],
+    ['p-vsense','vsense'], ['p-lval','lval'], ['p-iload','iload']
+  ].forEach(([id, key]) => {
+    document.getElementById(id).addEventListener('input', e => {
+      const val = parseFloat(e.target.value);
+      if (isFinite(val)) { state.cir[key] = val; updateCircuitCalc(); }
+    });
+  });
+  document.getElementById('p-mode').addEventListener('change', e => {
+    state.cir.mode = e.target.value; updateCircuitCalc();
+  });
+
+  /* ==================== TAB 3: 5 INDIVIDUAL INTERACTIVE CHARTS ==================== */
+  function prepCanvas(canvasId) {
+    const cv = document.getElementById(canvasId);
+    const rect = cv.parentElement.getBoundingClientRect();
+    const w = rect.width, h = rect.height;
+    if (w <= 0 || h <= 0) return null;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.floor(w * dpr);
+    cv.height = Math.floor(h * dpr);
+    const ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    const pad = { l: 54, r: 22, t: 20, b: 38 };
+    return { cv, ctx, w, h, pad, pw: w - pad.l - pad.r, ph: h - pad.t - pad.b };
+  }
+
+  function drawChartAxes(g, xLabels, yLabels, xTitle, yTitle) {
+    const { ctx, w, h, pad, pw, ph } = g;
+    ctx.strokeStyle = 'rgba(148,163,184,0.14)';
+    ctx.lineWidth = 1;
+    ctx.font = "500 10px 'JetBrains Mono', monospace";
+    ctx.fillStyle = '#94A3B8';
+
+    xLabels.forEach(item => {
+      const px = pad.l + item.t * pw;
+      ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, pad.t + ph); ctx.stroke();
+      ctx.textAlign = 'center';
+      ctx.fillText(item.lbl, px, pad.t + ph + 15);
+    });
+    yLabels.forEach(item => {
+      const py = pad.t + (1 - item.t) * ph;
+      ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(pad.l + pw, py); ctx.stroke();
+      ctx.textAlign = 'right';
+      ctx.fillText(item.lbl, pad.l - 7, py + 3);
+    });
+
+    ctx.strokeStyle = 'rgba(148,163,184,0.35)';
+    ctx.strokeRect(pad.l, pad.t, pw, ph);
+
+    ctx.fillStyle = '#CBD5E1';
+    ctx.font = "600 11px 'Inter', sans-serif";
+    ctx.textAlign = 'center';
+    ctx.fillText(xTitle, pad.l + pw / 2, h - 6);
+
+    ctx.save();
+    ctx.translate(14, pad.t + ph / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.fillText(yTitle, 0, 0);
+    ctx.restore();
+  }
+
+  function drawProbeDot(ctx, x, y, color) {
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawProbeLine(g, tNorm) {
+    const px = g.pad.l + Math.max(0, Math.min(1, tNorm)) * g.pw;
+    g.ctx.save();
+    g.ctx.strokeStyle = 'rgba(255,255,255,0.42)';
+    g.ctx.setLineDash([4, 4]);
+    g.ctx.lineWidth = 1.2;
+    g.ctx.beginPath(); g.ctx.moveTo(px, g.pad.t); g.ctx.lineTo(px, g.pad.t + g.ph); g.ctx.stroke();
+    g.ctx.restore();
+    return px;
+  }
+
+  function drawChart1() {
+    const g = prepCanvas('cv-freq'); if (!g) return;
+    const xMin = Math.log10(1.8), xMax = Math.log10(500);
+    const yMin = Math.log10(0.2), yMax = Math.log10(500);
+    const toX = r => (Math.log10(r) - xMin) / (xMax - xMin);
+    const toY = f => (Math.log10(f) - yMin) / (yMax - yMin);
+
+    const y1 = g.pad.t + (1 - toY(1)) * g.ph;
+    const y300 = g.pad.t + (1 - toY(300)) * g.ph;
+    g.ctx.fillStyle = 'rgba(0, 230, 118, 0.07)';
+    g.ctx.fillRect(g.pad.l, y300, g.pw, y1 - y300);
+
+    drawChartAxes(g,
+      [2,5,10,20,50,100,200,500].map(v => ({ t: toX(v), lbl: v + 'k' })),
+      [0.5,1,5,10,50,100,300].map(v => ({ t: toY(v), lbl: v + 'k' })),
+      'R_T (kΩ)', 'f_osc (kHz)'
+    );
+
+    const caps = [
+      { nf:1, color:'#00E5FF', lbl:'CT = 1 nF' },
+      { nf:2.2, color:'#00E676', lbl:'CT = 2.2 nF' },
+      { nf:4.7, color:'#FFB300', lbl:'CT = 4.7 nF' },
+      { nf:10, color:'#B388FF', lbl:'CT = 10 nF' },
+      { nf:47, color:'#FF5252', lbl:'CT = 47 nF' },
+      { nf:100, color:'#38BDF8', lbl:'CT = 100 nF' }
+    ];
+    caps.forEach(c => {
+      const isSel = c.nf === state.ch1Ct;
+      g.ctx.strokeStyle = c.color;
+      g.ctx.lineWidth = isSel ? 3.2 : 1.5;
+      g.ctx.globalAlpha = isSel ? 1 : 0.45;
+      g.ctx.beginPath();
+      let started = false;
+      for (let i = 0; i <= 120; i++) {
+        const t = i / 120;
+        const r = Math.pow(10, xMin + t * (xMax - xMin));
+        const f = 1000 / (r * c.nf);
+        if (f < 0.2 || f > 500) continue;
+        const px = g.pad.l + t * g.pw;
+        const py = g.pad.t + (1 - toY(f)) * g.ph;
+        if (!started) { g.ctx.moveTo(px, py); started = true; } else g.ctx.lineTo(px, py);
+      }
+      g.ctx.stroke();
+    });
+    g.ctx.globalAlpha = 1;
+
+    const rtVal = Math.pow(10, state.ch1LogRt);
+    const fOsc = 1000 / (rtVal * state.ch1Ct);
+    const tNorm = (state.ch1LogRt - xMin) / (xMax - xMin);
+    const px = drawProbeLine(g, tNorm);
+    if (fOsc >= 0.2 && fOsc <= 500) {
+      const selCap = caps.find(c => c.nf === state.ch1Ct) || caps[3];
+      drawProbeDot(g.ctx, px, g.pad.t + (1 - toY(fOsc)) * g.ph, selCap.color);
+    }
+
+    document.getElementById('ch1-out').textContent =
+      `RT = ${rtVal.toFixed(1)} kΩ | CT = ${state.ch1Ct} nF → f_osc = ${fmtFreq(fOsc)} | PP = ${fmtFreq(fOsc/2)}`;
+    document.getElementById('ch1-leg').innerHTML = caps.map(c =>
+      `<span class="legend-item"><span class="dot" style="background:${c.color}"></span>${c.lbl}</span>`
+    ).join('');
+  }
+
+  function drawChart2() {
+    const g = prepCanvas('cv-dtc'); if (!g) return;
+    const isFa = state.lang === 'fa';
+    drawChartAxes(g,
+      [0,0.5,1,1.5,2,2.5,3,3.5].map(v => ({ t: v/3.5, lbl: v.toFixed(1) + 'V' })),
+      [0,20,40,60,80,100].map(v => ({ t: v/100, lbl: v + '%' })),
+      'V_DTC (Pin 4)', 'Duty / Dead-Time (%)'
+    );
+
+    const defs = [
+      { lbl: isFa ? 'تک‌انتهایی (GND)' : 'Single-Ended (GND)', color:'#00E5FF', fn: v => Math.max(0, 96.3 * (1 - Math.min(1, v/3.3))) },
+      { lbl: isFa ? 'پوش‌پول هر خروجی (VREF)' : 'Push-Pull Each (VREF)', color:'#00E676', fn: v => Math.max(0, 48.15 * (1 - Math.min(1, v/3.3))) },
+      { lbl: isFa ? 'زمان مرده (Dead-Time)' : 'Dead-Time (%)', color:'#FFB300', fn: v => Math.min(100, 3.7 + (v/3.3)*96.3) }
+    ];
+    defs.forEach(d => {
+      g.ctx.strokeStyle = d.color; g.ctx.lineWidth = 2.4;
+      g.ctx.beginPath();
+      for (let i = 0; i <= 100; i++) {
+        const v = (i / 100) * 3.5;
+        const px = g.pad.l + (v / 3.5) * g.pw;
+        const py = g.pad.t + (1 - d.fn(v) / 100) * g.ph;
+        if (i === 0) g.ctx.moveTo(px, py); else g.ctx.lineTo(px, py);
+      }
+      g.ctx.stroke();
+    });
+
+    const v = state.ch2Dtc;
+    const px = drawProbeLine(g, v / 3.5);
+    defs.forEach(d => drawProbeDot(g.ctx, px, g.pad.t + (1 - d.fn(v) / 100) * g.ph, d.color));
+
+    document.getElementById('ch2-out').textContent =
+      `V_DTC = ${v.toFixed(2)} V → SE: ${defs[0].fn(v).toFixed(1)}% | PP: ${defs[1].fn(v).toFixed(1)}% | DT: ${defs[2].fn(v).toFixed(1)}%`;
+    document.getElementById('ch2-leg').innerHTML = defs.map(d =>
+      `<span class="legend-item"><span class="dot" style="background:${d.color}"></span>${d.lbl}</span>`
+    ).join('');
+  }
+
+  function drawChart3() {
+    const g = prepCanvas('cv-therm'); if (!g) return;
+    drawChartAxes(g,
+      [-40,-20,0,25,50,70,85,110,130,150].map(v => ({ t: (v+40)/190, lbl: v + '°' })),
+      [0,0.5,1.0,1.5,2.0,2.5].map(v => ({ t: v/2.6, lbl: v.toFixed(1) + 'W' })),
+      'Ambient Temp T_A (°C)', 'Max Power P_D (W)'
+    );
+    const pkgs = [
+      { lbl:'N (PDIP-16: 73.8°C/W)', short:'N', rja:73.8, color:'#00E676' },
+      { lbl:'D (SOIC-16: 88.0°C/W)', short:'D', rja:88.0, color:'#00E5FF' },
+      { lbl:'NS (SOP-16: 95.3°C/W)', short:'NS', rja:95.3, color:'#FFB300' },
+      { lbl:'PW (TSSOP-16: 114°C/W)', short:'PW', rja:114.0, color:'#FF5252' }
+    ];
+    pkgs.forEach(p => {
+      g.ctx.strokeStyle = p.color; g.ctx.lineWidth = 2.3;
+      g.ctx.beginPath();
+      for (let i = 0; i <= 100; i++) {
+        const ta = -40 + (i / 100) * 190;
+        const pd = Math.max(0, (150 - ta) / p.rja);
+        const px = g.pad.l + (i / 100) * g.pw;
+        const py = g.pad.t + (1 - Math.min(2.6, pd) / 2.6) * g.ph;
+        if (i === 0) g.ctx.moveTo(px, py); else g.ctx.lineTo(px, py);
+      }
+      g.ctx.stroke();
+    });
+
+    const ta = state.ch3Ta;
+    const px = drawProbeLine(g, (ta + 40) / 190);
+    const parts = pkgs.map(p => {
+      const pd = Math.max(0, (150 - ta) / p.rja);
+      drawProbeDot(g.ctx, px, g.pad.t + (1 - Math.min(2.6, pd) / 2.6) * g.ph, p.color);
+      return `${p.short}: ${pd.toFixed(2)}W`;
+    });
+    document.getElementById('ch3-out').textContent = `T_A = ${ta}°C → ` + parts.join(' | ');
+    document.getElementById('ch3-leg').innerHTML = pkgs.map(p =>
+      `<span class="legend-item"><span class="dot" style="background:${p.color}"></span>${p.lbl}</span>`
+    ).join('');
+  }
+
+  function drawChart4() {
+    const g = prepCanvas('cv-vce'); if (!g) return;
+    const isFa = state.lang === 'fa';
+    drawChartAxes(g,
+      [0,50,100,150,200,250].map(v => ({ t: v/250, lbl: v + 'mA' })),
+      [0,0.5,1.0,1.5,2.0,2.5,3.0].map(v => ({ t: v/3.0, lbl: v.toFixed(1) + 'V' })),
+      'Output Current I_C / I_E (mA)', 'V_CE(sat) (V)'
+    );
+    const vDefs = [
+      { lbl: isFa ? 'امیتر مشترک (نمونه)' : 'Common-Emitter (Typ)', color:'#00E676', fn: ic => 0.12 + 0.38 * Math.pow(ic/200, 1.15) },
+      { lbl: isFa ? 'امیتر مشترک (حداکثر)' : 'Common-Emitter (Max)', color:'#00E5FF', fn: ic => 0.35 + 0.95 * Math.pow(ic/200, 1.1) },
+      { lbl: isFa ? 'امیتر فالوور (نمونه)' : 'Emitter-Follower (Typ)', color:'#FFB300', fn: ic => 1.10 + 0.55 * Math.pow(ic/200, 1.1) },
+      { lbl: isFa ? 'امیتر فالوور (حداکثر)' : 'Emitter-Follower (Max)', color:'#FF5252', fn: ic => 1.50 + 1.00 * Math.pow(ic/200, 1.1) }
+    ];
+    vDefs.forEach(d => {
+      g.ctx.strokeStyle = d.color; g.ctx.lineWidth = 2.3;
+      g.ctx.beginPath();
+      for (let i = 0; i <= 100; i++) {
+        const ic = (i / 100) * 250;
+        const px = g.pad.l + (ic / 250) * g.pw;
+        const py = g.pad.t + (1 - Math.min(3.0, d.fn(ic)) / 3.0) * g.ph;
+        if (i === 0) g.ctx.moveTo(px, py); else g.ctx.lineTo(px, py);
+      }
+      g.ctx.stroke();
+    });
+
+    const ic = state.ch4Ic;
+    const px = drawProbeLine(g, ic / 250);
+    vDefs.forEach(d => drawProbeDot(g.ctx, px, g.pad.t + (1 - Math.min(3.0, d.fn(ic)) / 3.0) * g.ph, d.color));
+    const ceV = vDefs[0].fn(ic), efV = vDefs[2].fn(ic);
+    document.getElementById('ch4-out').textContent =
+      `I = ${ic} mA → CE Typ: ${ceV.toFixed(2)}V (${(ceV*ic).toFixed(0)}mW) | EF Typ: ${efV.toFixed(2)}V (${(efV*ic).toFixed(0)}mW)`;
+    document.getElementById('ch4-leg').innerHTML = vDefs.map(d =>
+      `<span class="legend-item"><span class="dot" style="background:${d.color}"></span>${d.lbl}</span>`
+    ).join('');
+  }
+
+  function drawChart5() {
+    const g = prepCanvas('cv-bode'); if (!g) return;
+    const isFa = state.lang === 'fa';
+    const fMin = 0, fMax = 6.3;
+    drawChartAxes(g,
+      [0,1,2,3,4,5,6].map(e => ({ t: (e-fMin)/(fMax-fMin), lbl: e<3 ? Math.pow(10,e)+'Hz' : (e<6 ? Math.pow(10,e-3)+'kHz' : '1MHz') })),
+      [0,20,40,60,80,100].map(v => ({ t: v/105, lbl: v + 'dB' })),
+      'Frequency (Log Scale)', 'Open-Loop Gain (dB)'
+    );
+    const fp = 14.22;
+    const gainDb = f => Math.max(0, 95 - 10 * Math.log10(1 + (f/fp)*(f/fp)));
+
+    g.ctx.strokeStyle = '#B388FF'; g.ctx.lineWidth = 2.6;
+    g.ctx.beginPath();
+    for (let i = 0; i <= 120; i++) {
+      const t = i / 120;
+      const f = Math.pow(10, fMin + t * (fMax - fMin));
+      const px = g.pad.l + t * g.pw;
+      const py = g.pad.t + (1 - gainDb(f) / 105) * g.ph;
+      if (i === 0) g.ctx.moveTo(px, py); else g.ctx.lineTo(px, py);
+    }
+    g.ctx.stroke();
+
+    const fVal = Math.pow(10, state.ch5LogF);
+    const gVal = gainDb(fVal);
+    const px = drawProbeLine(g, (state.ch5LogF - fMin) / (fMax - fMin));
+    drawProbeDot(g.ctx, px, g.pad.t + (1 - gVal / 105) * g.ph, '#B388FF');
+
+    const fStr = fVal >= 1e6 ? (fVal/1e6).toFixed(2) + ' MHz' : (fVal >= 1e3 ? (fVal/1e3).toFixed(1) + ' kHz' : fVal.toFixed(0) + ' Hz');
+    const linGain = Math.pow(10, gVal / 20);
+    document.getElementById('ch5-out').textContent =
+      `f = ${fStr} → Gain = ${gVal.toFixed(1)} dB (${linGain >= 1000 ? (linGain/1000).toFixed(1)+'k×' : linGain.toFixed(1)+'×'})`;
+    document.getElementById('ch5-leg').innerHTML =
+      `<span class="legend-item"><span class="dot" style="background:#B388FF"></span>${isFa ? 'بهره حلقه باز نمونه (95 dB، پهنای باند 800 kHz)' : 'Typical Open-Loop Gain (95 dB DC, 800 kHz UGBW)'}</span>`;
+  }
+
+  function drawAllCharts() {
+    drawChart1(); drawChart2(); drawChart3(); drawChart4(); drawChart5();
+  }
+
+  // Bind sliders + direct canvas pointer scrubbing for all 5 individual charts
+  function bindCanvasScrub(canvasId, onNormX) {
+    const cv = document.getElementById(canvasId);
+    const handle = clientX => {
+      const rect = cv.getBoundingClientRect();
+      const padL = 54, padR = 22;
+      const pw = rect.width - padL - padR;
+      if (pw <= 0) return;
+      const t = Math.max(0, Math.min(1, (clientX - rect.left - padL) / pw));
+      onNormX(t);
+    };
+    let dragging = false;
+    cv.addEventListener('mousedown', e => { dragging = true; handle(e.clientX); });
+    window.addEventListener('mouseup', () => { dragging = false; });
+    cv.addEventListener('mousemove', e => { if (dragging) handle(e.clientX); });
+    cv.addEventListener('click', e => handle(e.clientX));
+    cv.addEventListener('touchstart', e => { if (e.touches[0]) handle(e.touches[0].clientX); }, { passive: true });
+    cv.addEventListener('touchmove', e => { if (e.touches[0]) handle(e.touches[0].clientX); }, { passive: true });
+  }
+
+  document.getElementById('ch1-ct').addEventListener('change', e => { state.ch1Ct = parseFloat(e.target.value); drawChart1(); });
+  document.getElementById('ch1-sl').addEventListener('input', e => { state.ch1LogRt = parseFloat(e.target.value); drawChart1(); });
+  bindCanvasScrub('cv-freq', t => {
+    state.ch1LogRt = Math.log10(1.8) + t * (Math.log10(500) - Math.log10(1.8));
+    document.getElementById('ch1-sl').value = state.ch1LogRt.toFixed(3);
+    drawChart1();
+  });
+
+  document.getElementById('ch2-sl').addEventListener('input', e => { state.ch2Dtc = parseFloat(e.target.value); drawChart2(); });
+  bindCanvasScrub('cv-dtc', t => {
+    state.ch2Dtc = t * 3.5;
+    document.getElementById('ch2-sl').value = state.ch2Dtc.toFixed(2);
+    drawChart2();
+  });
+
+  document.getElementById('ch3-sl').addEventListener('input', e => { state.ch3Ta = parseFloat(e.target.value); drawChart3(); });
+  bindCanvasScrub('cv-therm', t => {
+    state.ch3Ta = Math.round(-40 + t * 190);
+    document.getElementById('ch3-sl').value = state.ch3Ta;
+    drawChart3();
+  });
+
+  document.getElementById('ch4-sl').addEventListener('input', e => { state.ch4Ic = parseFloat(e.target.value); drawChart4(); });
+  bindCanvasScrub('cv-vce', t => {
+    state.ch4Ic = Math.round(t * 250);
+    document.getElementById('ch4-sl').value = state.ch4Ic;
+    drawChart4();
+  });
+
+  document.getElementById('ch5-sl').addEventListener('input', e => { state.ch5LogF = parseFloat(e.target.value); drawChart5(); });
+  bindCanvasScrub('cv-bode', t => {
+    state.ch5LogF = t * 6.3;
+    document.getElementById('ch5-sl').value = state.ch5LogF.toFixed(2);
+    drawChart5();
+  });
+
+  /* ==================== LANGUAGE ENGINE ==================== */
+  function applyLang() {
+    document.documentElement.lang = state.lang;
+    document.documentElement.dir = state.lang === 'fa' ? 'rtl' : 'ltr';
+    document.getElementById('btn-lang-en').classList.toggle('active', state.lang === 'en');
+    document.getElementById('btn-lang-fa').classList.toggle('active', state.lang === 'fa');
+
+    const dict = I18N[state.lang];
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) el.textContent = dict[key];
+    });
+    document.getElementById('ds-search').placeholder = dict.searchPh;
+
+    updateCircuitCalc();
+    updateAllCalcs();
+    renderPinDetail();
+    renderDsTable();
+    renderGuides();
+    if (state.view === 'charts') drawAllCharts();
+  }
+
+  document.getElementById('btn-lang-en').addEventListener('click', () => {
+    state.lang = 'en';
+    try { localStorage.setItem('tl494_lang', 'en'); } catch (e) {}
+    applyLang();
+  });
+  document.getElementById('btn-lang-fa').addEventListener('click', () => {
+    state.lang = 'fa';
+    try { localStorage.setItem('tl494_lang', 'fa'); } catch (e) {}
+    applyLang();
+  });
+
+  /* ==================== NAVIGATION ==================== */
+  document.querySelectorAll('.nav-item').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-view');
+      state.view = target;
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.tab-view').forEach(v => v.classList.toggle('active', v.id === 'view-' + target));
+      if (target === 'charts') requestAnimationFrame(drawAllCharts);
+    });
+  });
+
+  /* ==================== TAB 2: CALCULATORS ==================== */
+  document.querySelectorAll('#calc-tabs .pill').forEach(p => {
+    p.addEventListener('click', () => {
+      state.calcTab = p.getAttribute('data-calc');
+      document.querySelectorAll('#calc-tabs .pill').forEach(x => x.classList.toggle('active', x === p));
+      document.querySelectorAll('.calc-panel').forEach(panel => {
+        panel.style.display = panel.id === 'calc-' + state.calcTab ? 'block' : 'none';
+      });
+    });
+  });
+
+  document.getElementById('osc-dir-fwd').addEventListener('click', () => {
+    state.oscDir = 'fwd';
+    document.getElementById('osc-dir-fwd').classList.add('active');
+    document.getElementById('osc-dir-rev').classList.remove('active');
+    document.getElementById('grp-osc-rt').style.display = 'block';
+    document.getElementById('grp-osc-fout').style.display = 'none';
+    calcOsc();
+  });
+  document.getElementById('osc-dir-rev').addEventListener('click', () => {
+    state.oscDir = 'rev';
+    document.getElementById('osc-dir-rev').classList.add('active');
+    document.getElementById('osc-dir-fwd').classList.remove('active');
+    document.getElementById('grp-osc-rt').style.display = 'none';
+    document.getElementById('grp-osc-fout').style.display = 'block';
+    calcOsc();
+  });
+
+  function calcOsc() {
+    const ctNf = Math.max(0.01, parseFloat(document.getElementById('c-ct').value) || 10);
+    const mode = document.getElementById('c-mode').value;
+    const k = parseFloat(document.getElementById('c-formula').value) || 1.0;
+
+    let rtK, fOscK, fOutK;
+    if (state.oscDir === 'fwd') {
+      rtK = Math.max(0.05, parseFloat(document.getElementById('c-rt').value) || 12);
+      fOscK = (k * 1000) / (rtK * ctNf);
+      fOutK = mode === 'pushpull' ? fOscK / 2 : fOscK;
+    } else {
+      fOutK = Math.max(0.1, parseFloat(document.getElementById('c-target-f').value) || 25);
+      fOscK = mode === 'pushpull' ? fOutK * 2 : fOutK;
+      rtK = (k * 1000) / (fOscK * ctNf);
+    }
+
+    const iChgUa = (3.0 / rtK) * 1000;
+    document.getElementById('res-osc-fosc').textContent = fmtFreq(fOscK);
+    document.getElementById('res-osc-tosc').textContent = 'T_osc = ' + fmtTimeUs(1000 / fOscK);
+    document.getElementById('res-osc-fout').textContent = fmtFreq(fOutK);
+    document.getElementById('res-osc-tout').textContent = 'T_out = ' + fmtTimeUs(1000 / fOutK);
+    document.getElementById('res-osc-rt').textContent = rtK.toFixed(2) + ' kΩ';
+    document.getElementById('res-osc-e24').textContent = 'E24: ' + nearestE24(rtK);
+    document.getElementById('res-osc-ichg').textContent = iChgUa >= 1000 ? (iChgUa/1000).toFixed(2) + ' mA' : iChgUa.toFixed(1) + ' µA';
+
+    const alerts = [];
+    if (rtK < 1.8 || rtK > 500) alerts.push(state.lang === 'fa' ? 'مقدار R_T خارج از بازه پیشنهادی دیتاشیت (1.8 kΩ تا 500 kΩ) است.' : 'R_T is outside TI recommended range (1.8 kΩ – 500 kΩ).');
+    if (ctNf < 0.47 || ctNf > 10000) alerts.push(state.lang === 'fa' ? 'مقدار C_T خارج از بازه پیشنهادی دیتاشیت (0.47 nF تا 10 µF) است.' : 'C_T is outside TI recommended range (0.47 nF – 10,000 nF).');
+    if (fOscK < 1 || fOscK > 300) alerts.push(state.lang === 'fa' ? 'فرکانس نوسان‌ساز خارج از بازه پیشنهادی (1 kHz تا 300 kHz) است.' : 'Oscillator frequency is outside TI recommended range (1 kHz – 300 kHz).');
+
+    const box = document.getElementById('osc-alert');
+    if (alerts.length) {
+      box.className = 'alert-box warn';
+      box.textContent = '⚠ ' + alerts.join(' ');
+    } else {
+      box.className = 'alert-box ok';
+      box.textContent = state.lang === 'fa'
+        ? '✓ تمام مقادیر در محدوده کاری پیشنهادی دیتاشیت تگزاس اینسترومنتس (SLVS074J) قرار دارند.'
+        : '✓ All timing values are within Texas Instruments SLVS074J Recommended Operating Conditions.';
+    }
+  }
+
+  function calcDtc() {
+    const dtPct = Math.min(99, Math.max(3.3, parseFloat(document.getElementById('d-target-dt').value) || 15));
+    const fOscK = Math.max(1, parseFloat(document.getElementById('d-fosc').value) || 50);
+    const r2K = Math.max(0.5, parseFloat(document.getElementById('d-r2').value) || 10);
+    const tSsMs = Math.max(1, parseFloat(document.getElementById('d-tss').value) || 50);
+
+    const vDtc = Math.max(0, ((dtPct - 3.3) / 96.7) * 3.3);
+    const r1K = vDtc > 0.01 ? r2K * ((5.0 - vDtc) / vDtc) : Infinity;
+    const rParK = isFinite(r1K) ? (r1K * r2K) / (r1K + r2K) : r2K;
+    const cSsUf = tSsMs / (1.5 * rParK);
+    const dtUs = (dtPct / 100) * (1000 / fOscK);
+    const maxPpDuty = Math.max(0, (100 - dtPct) / 2);
+    const iRefUa = isFinite(r1K) ? (5.0 / (r1K + r2K)) * 1000 : 0;
+
+    document.getElementById('res-d-vdtc').textContent = vDtc.toFixed(2) + ' V';
+    document.getElementById('res-d-maxduty').textContent = 'Max PP Duty: ' + maxPpDuty.toFixed(1) + '%';
+    document.getElementById('res-d-r1').textContent = isFinite(r1K) ? (r1K >= 1000 ? (r1K/1000).toFixed(2) + ' MΩ' : r1K.toFixed(1) + ' kΩ') : 'Open (GND)';
+    document.getElementById('res-d-r1e24').textContent = isFinite(r1K) ? 'E24: ' + nearestE24(r1K) : 'Tie Pin 4 to GND';
+    document.getElementById('res-d-us').textContent = fmtTimeUs(dtUs);
+    document.getElementById('res-d-iref').textContent = 'I_REF = ' + iRefUa.toFixed(1) + ' µA';
+    document.getElementById('res-d-css').textContent = cSsUf.toFixed(2) + ' µF';
+  }
+
+  function calcEa() {
+    const vout = Math.max(0.1, parseFloat(document.getElementById('ea-vout').value) || 12);
+    const vref = Math.min(5, Math.max(0.1, parseFloat(document.getElementById('ea-vref').value) || 2.5));
+    const rbot = Math.max(0.1, parseFloat(document.getElementById('ea-rbot').value) || 10);
+    const rtop = Math.max(0, rbot * (vout / vref - 1));
+    const iDivMa = vout / (rtop + rbot);
+
+    document.getElementById('res-ea-rtop').textContent = rtop.toFixed(2) + ' kΩ';
+    document.getElementById('res-ea-rtope24').textContent = 'E24: ' + nearestE24(rtop) + ' | I = ' + iDivMa.toFixed(2) + ' mA';
+
+    const imax = Math.max(0.05, parseFloat(document.getElementById('ea-imax').value) || 10);
+    const rshunt = Math.max(0.0005, parseFloat(document.getElementById('ea-rshunt').value) || 0.05);
+    const vsense = imax * rshunt;
+    const pshunt = imax * imax * rshunt;
+    const rRefHighK = vsense < 4.95 ? (1.0 * (5.0 - vsense) / vsense) : 0;
+
+    document.getElementById('res-ea-vsense').textContent = vsense.toFixed(3) + ' V';
+    document.getElementById('res-ea-pshunt').textContent = 'P_shunt = ' + pshunt.toFixed(2) + ' W';
+    document.getElementById('res-ea-rref').textContent = rRefHighK.toFixed(2) + ' kΩ';
+    document.getElementById('res-ea-rrefe24').textContent = 'E24 R_high: ' + nearestE24(rRefHighK);
+  }
+
+  function calcTherm() {
+    const rja = parseFloat(document.getElementById('t-pkg').value) || 88.0;
+    const cfg = document.getElementById('t-cfg').value;
+    const vcc = Math.max(7, parseFloat(document.getElementById('t-vcc').value) || 15);
+    const iloadMa = Math.max(0, parseFloat(document.getElementById('t-iload').value) || 80);
+    const ta = parseFloat(document.getElementById('t-ta').value);
+    const taSafe = isFinite(ta) ? ta : 40;
+    const duty = Math.min(100, Math.max(0, parseFloat(document.getElementById('t-duty').value) || 80)) / 100;
+
+    const vSat = cfg === 'ce' ? 0.5 : 1.65;
+    const pQuiescent = vcc * 0.010;
+    const pOut = (iloadMa / 1000) * vSat * duty;
+    const pTot = pQuiescent + pOut;
+    const pMax = Math.max(0.01, (150 - taSafe) / rja);
+    const tj = taSafe + pTot * rja;
+    const margin = 150 - tj;
+    const util = (pTot / pMax) * 100;
+
+    document.getElementById('res-t-ptot').textContent = pTot.toFixed(3) + ' W';
+    document.getElementById('res-t-pmax').textContent = 'Max @ T_A: ' + pMax.toFixed(2) + ' W';
+    document.getElementById('res-t-tj').textContent = tj.toFixed(1) + ' °C';
+    document.getElementById('res-t-margin').textContent = margin.toFixed(1) + ' °C';
+    document.getElementById('res-t-util').textContent = 'Load: ' + util.toFixed(1) + '%';
+
+    const dict = I18N[state.lang];
+    const bWrap = document.getElementById('res-t-badge');
+    if (tj > 125) {
+      bWrap.innerHTML = '<span class="badge err">' + dict.danger + '</span>';
+      document.getElementById('res-t-tj').style.color = 'var(--coral)';
+    } else if (tj > 95) {
+      bWrap.innerHTML = '<span class="badge warn">' + dict.caution + '</span>';
+      document.getElementById('res-t-tj').style.color = 'var(--amber)';
+    } else {
+      bWrap.innerHTML = '<span class="badge ok">' + dict.safe + '</span>';
+      document.getElementById('res-t-tj').style.color = 'var(--emerald)';
+    }
+  }
+
+  function updateAllCalcs() { calcOsc(); calcDtc(); calcEa(); calcTherm(); }
+  ['c-rt','c-target-f','c-ct','c-mode','c-formula'].forEach(id => document.getElementById(id).addEventListener('input', calcOsc));
+  ['d-target-dt','d-fosc','d-r2','d-tss'].forEach(id => document.getElementById(id).addEventListener('input', calcDtc));
+  ['ea-vout','ea-vref','ea-rbot','ea-imax','ea-rshunt'].forEach(id => document.getElementById(id).addEventListener('input', calcEa));
+  ['t-pkg','t-cfg','t-vcc','t-iload','t-ta','t-duty'].forEach(id => document.getElementById(id).addEventListener('input', calcTherm));
+
+  /* ==================== TAB 4: INTERACTIVE 16-PIN EXPLORER ==================== */
+  const groupColors = { ea:'#B388FF', osc:'#00E5FF', ctrl:'#FFB300', out:'#00E676', pwr:'#FF5252' };
+
+  function buildIcSvg() {
+    const svg = document.getElementById('icPinSvg');
+    const mono = "'JetBrains Mono', monospace";
+    let out = '';
+    out += '<rect x="125" y="25" width="170" height="380" rx="14" fill="#111827" stroke="#334155" stroke-width="2.2"/>';
+    out += '<path d="M185 25 A25 25 0 0 0 235 25" fill="#07090F" stroke="#475569" stroke-width="1.8"/>';
+    out += '<circle cx="152" cy="52" r="6" fill="#00E5FF" opacity="0.7"/>';
+    out += `<text x="210" y="195" fill="#F1F5F9" font-size="22" font-weight="800" text-anchor="middle" font-family="${mono}">TL494</text>`;
+    out += `<text x="210" y="218" fill="#64748B" font-size="11" font-weight="600" text-anchor="middle" font-family="${mono}">DIP-16 / SOIC-16</text>`;
+    out += `<text x="210" y="236" fill="#00E5FF" font-size="10" text-anchor="middle" font-family="${mono}">TOP VIEW</text>`;
+
+    for (let i = 0; i < 8; i++) {
+      const y = 55 + i * 44;
+      const pL = PINS[i];
+      const colL = groupColors[pL.group];
+      out += `<g class="pin-btn-g" data-pin="${pL.num}" data-grp="${pL.group}">
+        <rect class="pin-leg" x="95" y="${y-10}" width="30" height="20" rx="4" fill="${colL}" opacity="0.85"/>
+        <text x="110" y="${y+4}" fill="#041019" font-size="11" font-weight="800" text-anchor="middle" font-family="${mono}">${pL.num}</text>
+        <text x="88" y="${y+4}" fill="#E2E8F0" font-size="11.5" font-weight="700" text-anchor="end" font-family="${mono}">${pL.name}</text>
+      </g>`;
+
+      const pR = PINS[15 - i];
+      const colR = groupColors[pR.group];
+      out += `<g class="pin-btn-g" data-pin="${pR.num}" data-grp="${pR.group}">
+        <rect class="pin-leg" x="295" y="${y-10}" width="30" height="20" rx="4" fill="${colR}" opacity="0.85"/>
+        <text x="310" y="${y+4}" fill="#041019" font-size="11" font-weight="800" text-anchor="middle" font-family="${mono}">${pR.num}</text>
+        <text x="332" y="${y+4}" fill="#E2E8F0" font-size="11.5" font-weight="700" text-anchor="start" font-family="${mono}">${pR.name}</text>
+      </g>`;
+    }
+    svg.innerHTML = out;
+
+    svg.querySelectorAll('.pin-btn-g').forEach(g => {
+      g.addEventListener('click', () => {
+        state.selectedPin = parseInt(g.getAttribute('data-pin'), 10);
+        renderPinDetail();
+      });
+    });
+  }
+
+  function renderPinDetail() {
+    const p = PINS.find(x => x.num === state.selectedPin) || PINS[0];
+    document.getElementById('pd-num').textContent = 'PIN ' + p.num;
+    document.getElementById('pd-name').textContent = p.name;
+    document.getElementById('pd-type').textContent = p.io === 'I' ? 'Input' : (p.io === 'O' ? 'Output' : (p.io === 'I/O' ? 'I/O' : 'Power / Timing'));
+    document.getElementById('pd-short').textContent = p.short[state.lang];
+    document.getElementById('pd-desc').textContent = p.desc[state.lang];
+    document.getElementById('pd-spec').textContent = p.spec;
+    document.getElementById('pd-tip').textContent = p.tip[state.lang];
+
+    document.querySelectorAll('#icPinSvg .pin-btn-g').forEach(g => {
+      const pn = parseInt(g.getAttribute('data-pin'), 10);
+      const grp = g.getAttribute('data-grp');
+      const rect = g.querySelector('rect');
+      const dimmed = state.pinGroup !== 'all' && grp !== state.pinGroup;
+      g.classList.toggle('dimmed', dimmed);
+      rect.setAttribute('stroke', pn === state.selectedPin ? '#FFFFFF' : 'none');
+      rect.setAttribute('stroke-width', pn === state.selectedPin ? '2.5' : '0');
+    });
+  }
+
+  document.querySelectorAll('#pin-filters .pill').forEach(p => {
+    p.addEventListener('click', () => {
+      state.pinGroup = p.getAttribute('data-group');
+      document.querySelectorAll('#pin-filters .pill').forEach(x => x.classList.toggle('active', x === p));
+      renderPinDetail();
+    });
+  });
+
+  /* ==================== TAB 5: DATASHEET TABLES & GUIDES ==================== */
+  function renderDsTable() {
+    const d = DS_DATA[state.dsTab];
+    const q = state.dsSearch.trim().toLowerCase();
+    const thead = document.getElementById('ds-thead');
+    const tbody = document.getElementById('ds-tbody');
+    thead.innerHTML = d.cols[state.lang].map(c => '<th>' + c + '</th>').join('');
+
+    const filtered = q ? d.rows.filter(r => r.join(' ').toLowerCase().includes(q)) : d.rows;
+    if (!filtered.length) {
+      tbody.innerHTML = '<tr><td colspan="' + d.cols.en.length + '" style="text-align:center;color:var(--text-dim);padding:18px;">' +
+        (state.lang === 'fa' ? 'موردی یافت نشد' : 'No matching parameters found') + '</td></tr>';
+      return;
+    }
+    tbody.innerHTML = filtered.map(r => '<tr>' + r.map((cell, idx) =>
+      '<td class="' + (idx >= 1 ? 'mono' : '') + '">' + cell + '</td>'
+    ).join('') + '</tr>').join('');
+  }
+
+  document.querySelectorAll('#ds-tabs .pill').forEach(p => {
+    p.addEventListener('click', () => {
+      state.dsTab = p.getAttribute('data-ds');
+      document.querySelectorAll('#ds-tabs .pill').forEach(x => x.classList.toggle('active', x === p));
+      renderDsTable();
+    });
+  });
+  document.getElementById('ds-search').addEventListener('input', e => {
+    state.dsSearch = e.target.value;
+    renderDsTable();
+  });
+
+  function renderGuides() {
+    const wrap = document.getElementById('guide-list');
+    wrap.innerHTML = GUIDES.map((g, idx) => `
+      <div class="acc-item ${idx === 0 ? 'open' : ''}">
+        <button type="button" class="acc-btn">
+          <span>${g.title[state.lang]}</span>
+          <span class="acc-arrow">▾</span>
+        </button>
+        <div class="acc-body">${g.body[state.lang]}</div>
+      </div>
+    `).join('');
+    wrap.querySelectorAll('.acc-btn').forEach(btn => {
+      btn.addEventListener('click', () => btn.parentElement.classList.toggle('open'));
+    });
+  }
+
+  /* ==================== INIT ==================== */
+  window.addEventListener('resize', () => {
+    if (state.view === 'charts') drawAllCharts();
+  });
+
+  buildIcSvg();
+  syncCircuitInputs();
+  applyLang();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "tl494-lab",
+  "version": "1.2.0",
+  "description": "TL494 PWM Controller Interactive Pre-Built Circuits, Individual Charts, Datasheet & Design Calculator (EN/FA RTL)",
+  "private": true,
+  "scripts": {
+    "sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}
